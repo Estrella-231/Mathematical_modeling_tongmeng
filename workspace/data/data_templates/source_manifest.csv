@@ -1,0 +1,9 @@
+source_id,path,format,status,usable_for,notes
+S1,"A题-浙师大校园“微交通”系统的综合治理与优化设计.doc",doc,parsed,problem_requirements,"Original problem file; raw source remains in workspace root."
+S2,"workspace/extracted/problem_statement.txt",txt,readable,problem_requirements,"Extracted problem text."
+S3,"浙师大地图.png",png,readable,map_annotation,"3031x1704 image; supports manual annotation, not automatic parking-zone truth."
+S4,"浙师大人数.png",png,readable,population_proxy,"2545x1392 image; values need manual transcription/confirmation."
+S5,"workspace/papers/STD_GBT51439_步行自行车交通规划标准_参考摘要.md",md,readable,standard_constraints,"Parking service radius and slow-traffic constraints."
+S6,"workspace/papers/STD_GB50016_消防车道关键条文摘要.md",md,readable,standard_constraints,"Fire-lane hard constraints; actual campus fire-lane geometry still missing."
+S7,"workspace/papers/related_paper_analysis.md",md,readable,method_reference,"Literature method cues only, not campus measurements."
+

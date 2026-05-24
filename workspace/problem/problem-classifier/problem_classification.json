@@ -1,0 +1,249 @@
+{
+  "classification_summary": {
+    "overall_pattern": "hybrid",
+    "reason": "The problem combines campus road-network abstraction, traffic-flow analysis, constrained capacity assessment, routing, station location, scheduling optimization, scenario simulation, and final policy communication. Each subquestion has a distinct required output, so classification must be done per subquestion rather than by the title alone.",
+    "primary_workflow": [
+      "Q1: graph-routing + optimization + simulation/data-analysis",
+      "Q2: evaluation + optimization",
+      "Q3: graph-routing + optimization + simulation",
+      "Q4: synthesis / policy recommendation based on Q1-Q3 outputs"
+    ]
+  },
+  "subquestion_classifications": [
+    {
+      "id": "Q1",
+      "primary_type": "optimization",
+      "secondary_type": "graph-routing",
+      "classification_reason": "Q1 asks the team to design a traffic organization plan with single-direction routes, time-window restrictions, pedestrian-vehicle separation, and concrete diversion plans for specified OD pairs. The required output is an implementable decision plan and quantified improvement, while the campus map naturally becomes a node-edge network.",
+      "output_driver": [
+        "traffic organization scheme",
+        "specific diversion plans for 25号楼-餐厅/宿舍 and 16号楼-餐厅/宿舍",
+        "quantified efficiency improvement"
+      ],
+      "candidate_method_families": [
+        "campus road network abstraction",
+        "network flow / traffic assignment",
+        "shortest path or alternative path comparison",
+        "multi-objective constrained optimization",
+        "scenario simulation for before-after comparison"
+      ],
+      "unsuitable_directions": [
+        {
+          "direction": "pure descriptive traffic analysis only",
+          "reason": "Q1 requires an actionable traffic organization plan, not only a description of congestion."
+        },
+        {
+          "direction": "black-box prediction model",
+          "reason": "The task lacks large historical traffic data and needs explainable route-level decisions."
+        },
+        {
+          "direction": "single shortest-path model without capacity or separation constraints",
+          "reason": "The problem asks for mixed traffic governance and efficiency improvement, not merely shortest travel distance."
+        }
+      ],
+      "risk_flags": [
+        "The efficiency metric must be defined before method selection.",
+        "OD demand assumptions must be transparent because measured flow data are not provided.",
+        "Single-direction and restricted-time measures may shift congestion to secondary roads if capacity constraints are ignored.",
+        "Specified OD pairs must not be lost inside a whole-network average."
+      ]
+    },
+    {
+      "id": "Q2",
+      "primary_type": "evaluation",
+      "secondary_type": "optimization",
+      "classification_reason": "Q2 asks for an environmental carrying-capacity assessment and the maximum campus electric-bike capacity under safety and traffic constraints. The core output is a capacity evaluation number and policy basis, but the calculation also requires constrained allocation of parking spaces across feasible areas.",
+      "output_driver": [
+        "campus electric-bike carrying-capacity evaluation",
+        "maximum electric-bike capacity",
+        "basis for total-volume control policy"
+      ],
+      "candidate_method_families": [
+        "indicator and constraint system construction",
+        "spatial capacity accounting",
+        "multi-constraint carrying-capacity evaluation",
+        "linear or integer allocation under area and safety constraints",
+        "sensitivity analysis for parking-area and spacing assumptions"
+      ],
+      "unsuitable_directions": [
+        {
+          "direction": "simple total area divided by vehicle footprint",
+          "reason": "The problem explicitly requires smooth traffic and absolute exclusion of fire lanes, so usable capacity is not raw area divided by bike area."
+        },
+        {
+          "direction": "pure survey-based evaluation",
+          "reason": "The required output is a maximum physical capacity, not only subjective satisfaction or current usage."
+        },
+        {
+          "direction": "capacity number without regional allocation",
+          "reason": "A campus-wide total alone may hide local overload around dormitories, teaching buildings, or dining areas."
+        }
+      ],
+      "risk_flags": [
+        "Fire-lane exclusion is a hard constraint and must not be softened into a penalty only.",
+        "Effective parking area must be separated from total surrounding area.",
+        "Parameter choices for vehicle footprint and parking interval strongly affect the final number.",
+        "Q2 must remain consistent with Q1 road-space and diversion decisions."
+      ]
+    },
+    {
+      "id": "Q3",
+      "primary_type": "graph-routing",
+      "secondary_type": "optimization",
+      "classification_reason": "Q3 asks for route planning, station location, vehicle deployment, and timetable scheduling for a campus shuttle system. The required outputs are paths, station locations, fleet size, and departure schedule, which places it at the intersection of graph-routing and constrained scheduling optimization. Tide-like passenger demand also introduces simulation or scenario-analysis needs.",
+      "output_driver": [
+        "optimal shuttle route, loop or round-trip",
+        "station location plan",
+        "best number of shuttles",
+        "departure timetable by time period",
+        "operating-cost minimization while satisfying demand"
+      ],
+      "candidate_method_families": [
+        "graph search and route design",
+        "location-allocation / set covering",
+        "vehicle routing and service-cycle analysis",
+        "integer or mixed-integer scheduling optimization",
+        "discrete-event or scenario simulation for tide-like demand"
+      ],
+      "unsuitable_directions": [
+        {
+          "direction": "route-only optimization",
+          "reason": "The problem also requires station siting, fleet size, and departure timetable."
+        },
+        {
+          "direction": "unconstrained shortest loop",
+          "reason": "Station coverage, stopping interference, vehicle capacity, and operating cost are explicit constraints."
+        },
+        {
+          "direction": "fixed-headway schedule without demand periods",
+          "reason": "The problem explicitly asks to reflect tide-like passenger flow."
+        }
+      ],
+      "risk_flags": [
+        "Coverage rate must be defined in terms of buildings, population, or demand.",
+        "Stopping interference must be represented by a measurable threshold or feasibility rule.",
+        "Fleet size depends on route cycle time, vehicle capacity, and peak demand assumptions.",
+        "Q3 depends on Q1 road topology and should not route through Q1 bottlenecks without justification."
+      ]
+    },
+    {
+      "id": "Q4",
+      "primary_type": "data-analysis",
+      "secondary_type": "evaluation",
+      "classification_reason": "Q4 is not a new technical model. It asks for a one-page management recommendation that synthesizes Q1-Q3 outputs, states the non-motor-vehicle capacity, and persuades administrators to adopt the shuttle and road-network optimization plan. Its classification is result synthesis and policy-facing evaluation/communication.",
+      "output_driver": [
+        "one-page recommendation letter",
+        "plain-language capacity statement",
+        "persuasive explanation for adopting shuttle and road-network optimization"
+      ],
+      "candidate_method_families": [
+        "result synthesis",
+        "policy-oriented benefit-cost framing",
+        "plain-language technical communication",
+        "evidence traceability checklist"
+      ],
+      "unsuitable_directions": [
+        {
+          "direction": "independent modeling for Q4",
+          "reason": "Q4 explicitly depends on Q1-Q3 results and should not introduce unsupported new numbers."
+        },
+        {
+          "direction": "technical paper-style derivation",
+          "reason": "The requested audience is university management and the output should be plain-language and concise."
+        },
+        {
+          "direction": "writing before final results are frozen",
+          "reason": "Capacity and benefit claims must be traceable to finalized Q1-Q3 results."
+        }
+      ],
+      "risk_flags": [
+        "Do not write Q4 before Q1-Q3 final result analysis and solution packages exist.",
+        "Management claims must remain traceable to frozen numerical results.",
+        "Avoid overclaiming safety or cost benefits if sensitivity or robustness checks are missing."
+      ]
+    }
+  ],
+  "global_structure": {
+    "is_hybrid": true,
+    "dependency_pattern": [
+      {
+        "from": "Q1",
+        "to": "Q2",
+        "reason": "Q2 parking capacity must preserve the road space, flow organization, and safety constraints established in Q1."
+      },
+      {
+        "from": "Q1",
+        "to": "Q3",
+        "reason": "Q3 shuttle routing and station siting need the campus topology and bottleneck information from Q1."
+      },
+      {
+        "from": "Q2",
+        "to": "Q3",
+        "reason": "Q3 is partly justified by reducing dependence on private electric bikes, so it should be interpreted with Q2 capacity-control goals."
+      },
+      {
+        "from": "Q1-Q3",
+        "to": "Q4",
+        "reason": "Q4 is a management-facing synthesis of the first three subquestions."
+      }
+    ],
+    "suggested_workflow_order": [
+      "Q1 road-network abstraction and bottleneck identification",
+      "Q2 effective parking area and carrying-capacity accounting",
+      "Q3 shuttle route, station, fleet, and timetable optimization",
+      "Q4 final recommendation after Q1-Q3 results are frozen"
+    ]
+  },
+  "candidate_method_families": {
+    "Q1": [
+      "network abstraction",
+      "traffic assignment",
+      "network flow",
+      "multi-objective optimization",
+      "before-after scenario simulation"
+    ],
+    "Q2": [
+      "carrying-capacity evaluation",
+      "spatial capacity accounting",
+      "constraint-system construction",
+      "linear/integer allocation",
+      "sensitivity analysis"
+    ],
+    "Q3": [
+      "graph routing",
+      "location-allocation",
+      "set covering",
+      "vehicle routing",
+      "scheduling optimization",
+      "discrete-event or scenario simulation"
+    ],
+    "Q4": [
+      "result synthesis",
+      "policy recommendation writing",
+      "benefit-cost framing",
+      "traceability checking"
+    ]
+  },
+  "unsuitable_directions": [
+    "Do not force the whole problem into a single evaluation model.",
+    "Do not choose a black-box machine-learning model as the main route without measured traffic data.",
+    "Do not treat parking capacity as a raw-area division problem.",
+    "Do not optimize shuttle routes without stations, fleet size, and timetable.",
+    "Do not write Q4 before Q1-Q3 numerical results are finalized."
+  ],
+  "classification_risks": [
+    "Q1 and Q3 are both network-related, but Q1 focuses on traffic organization and diversion, while Q3 focuses on shuttle service design; merging them may blur objectives.",
+    "Q2 contains both evaluation and optimization; calling it only optimization may hide the carrying-capacity policy interpretation.",
+    "Simulation is supportive rather than primary for Q1 and Q3 unless the team chooses a simulation-first method later.",
+    "Q4 is output synthesis, not an independent model, and should be blocked until upstream results exist.",
+    "External data gaps may affect method selection even though classification is now clear."
+  ],
+  "ambiguities": [
+    "The exact efficiency metric for Q1 remains undefined.",
+    "The service coverage definition for Q3 remains undefined.",
+    "The threshold for 'not seriously obstructing traffic' remains undefined.",
+    "The measurement rule for effective parking area remains undefined.",
+    "Whether the example parameters in the problem statement can be directly adopted must be checked in data auditing."
+  ],
+  "recommended_next_skill": "related-paper-analyzer"
+}
