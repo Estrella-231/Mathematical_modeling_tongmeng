@@ -1,0 +1,6 @@
+﻿stop_id,node_id,name,feasible,interference_level,covered_buildings,marginal_demand_proxy
+ST01,N001,北1门商业街接驳点,pending_confirm,unknown,N001;N001E;N018;N019,4360.0
+ST09,N011,16号楼教学区站,pending_confirm,unknown,N011;N009;N010;N028,3690.0
+ST10,N012B,25号楼人文学院站,pending_confirm,unknown,N012B;N033;N034;N017,3030.0
+ST07,N022,杏园食堂站,pending_confirm,unknown,N022;N045;N043;N029,2760.0
+ST08,N022C,桃源食堂西区宿舍站,pending_confirm,unknown,N021;N022C;N026;N027,2170.0

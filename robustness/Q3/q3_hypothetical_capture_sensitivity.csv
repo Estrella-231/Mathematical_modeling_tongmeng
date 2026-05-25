@@ -1,0 +1,5 @@
+﻿capture_rate,assumed_shuttle_demand_h,required_buses,status
+missing,,,INVALID_UNCALIBRATED_DEMAND
+0.02,183.0,5.0,hypothetical_not_final
+0.05,457.5,13.0,hypothetical_not_final
+0.1,915.0,25.0,hypothetical_not_final

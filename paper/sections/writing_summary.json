@@ -1,0 +1,138 @@
+{
+  "paper_writing_summary": {
+    "status": "polished_with_gaps",
+    "template_reference": "D:/markdown/mathematical/附件1.\\u201c同梦杯\\u201d数学建模竞赛论文模板.docx",
+    "template_structure_used": [
+      "paper_title",
+      "abstract",
+      "keywords",
+      "problem_restatement",
+      "problem_analysis",
+      "model_assumptions",
+      "symbols",
+      "model_construction_and_solution",
+      "model_analysis_and_validation",
+      "model_evaluation_improvement_and_extension",
+      "references",
+      "appendix"
+    ],
+    "gate_check": {
+      "Q1": {
+        "rule1_method_explanation_exists": true,
+        "rule2_result_analysis_exists": true,
+        "rule3_solution_package_exists": true,
+        "frozen_numbers_exists": true,
+        "all_gates_passed": true
+      },
+      "Q2": {
+        "rule1_method_explanation_exists": true,
+        "rule2_result_analysis_exists": true,
+        "rule3_solution_package_exists": true,
+        "frozen_numbers_exists": true,
+        "all_gates_passed": true
+      },
+      "Q3": {
+        "rule1_method_explanation_exists": true,
+        "rule2_result_analysis_exists": true,
+        "rule3_solution_package_exists": true,
+        "frozen_numbers_exists": true,
+        "all_gates_passed": true
+      },
+      "Q4": {
+        "rule1_method_explanation_exists": false,
+        "rule2_result_analysis_exists": false,
+        "rule3_solution_package_exists": false,
+        "frozen_numbers_exists": false,
+        "all_gates_passed": false,
+        "note": "Only a traceable synthesis draft was written from Q1-Q3 packages; no new Q4 numbers were introduced."
+      }
+    },
+    "primary_sources_used": [
+      "results/Q1/reports/q1_solution_package_for_writer.md",
+      "results/Q2/reports/q2_solution_package_for_writer.md",
+      "results/Q3/reports/q3_solution_package_for_writer.md"
+    ],
+    "drafted_sections": [
+      "paper/sections/abstract.md",
+      "paper/sections/problem_restatement.md",
+      "paper/sections/problem_analysis.md",
+      "paper/sections/assumptions.md",
+      "paper/sections/symbols.md",
+      "paper/sections/data_preprocessing.md",
+      "paper/sections/q1.md",
+      "paper/sections/q2.md",
+      "paper/sections/q3.md",
+      "paper/sections/q4.md",
+      "paper/sections/robustness.md",
+      "paper/sections/strengths_limitations.md",
+      "paper/sections/conclusion.md",
+      "paper/sections/section_artifact_mapping.md"
+    ],
+    "polish_report": "paper/polish/paper_polish_report.md",
+    "polished_at": "2026-05-25T16:35:00+08:00",
+    "polish_status": "POLISHED_WITH_GAPS",
+    "paper_figures": {
+      "status": "generated_with_render_checks",
+      "generated_at": "2026-05-25T16:50:00+08:00",
+      "figure_count": 9,
+      "figure_dir": "paper/figures/",
+      "manifest": "paper/figures/figure_manifest.json",
+      "mapping": "paper/figures/figure_table_mapping.md",
+      "render_log": "paper/figures/render_check.log",
+      "script": "paper/figures/generate_paper_figures.py"
+    },
+    "quality_assurance": {
+      "status": "failed_blocked_by_missing_sibling_audits",
+      "report": "paper/qa_report.md",
+      "final_assembly_allowed": false,
+      "blocking_reasons": [
+        "paper/audits/cross_media_consistency_audit.md is missing",
+        "paper/audits/completeness_audit.md is missing",
+        "Q4 lacks independent final method explanation, final result analysis, and solution package"
+      ]
+    },
+    "incomplete_sections": [
+      {
+        "section": "paper/sections/q4.md",
+        "reason": "Q4 lacks its own final method explanation, final result analysis, and solution package; current content is a synthesis draft only."
+      }
+    ],
+    "unsupported_claims": [],
+    "known_writing_risks": [
+      "Paper-ready figures under paper/figures have been generated and render-checked, but final Word assembly has not yet inserted them.",
+      "Q3 final fleet/headway remains blocked by missing calibrated shuttle boarding demand.",
+      "Q2 draft capacity must not be merged with confirmed capacity.",
+      "Q1 saturation and conflict values are proxy metrics, not field measurements."
+    ],
+    "three_dimension_check": [
+      {
+        "claim_group": "Q1 numerical route-pressure claims",
+        "dimensions_covered": [
+          "sensitivity",
+          "physical/domain meaning",
+          "cross-subquestion consistency",
+          "uncertainty"
+        ]
+      },
+      {
+        "claim_group": "Q2 capacity claims",
+        "dimensions_covered": [
+          "sensitivity",
+          "physical/domain meaning",
+          "baseline/scenario comparison",
+          "uncertainty"
+        ]
+      },
+      {
+        "claim_group": "Q3 stop and route claims",
+        "dimensions_covered": [
+          "sensitivity",
+          "physical/domain meaning",
+          "uncertainty",
+          "cross-subquestion consistency"
+        ]
+      }
+    ],
+    "recommended_next_skill": "consistency-auditor, then completeness-auditor, then quality-assurance-auditor rerun"
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "status": "success_with_warning",
+  "hub_stop_id": "ST01",
+  "reachable_stops": 14,
+  "total_stops": 14,
+  "avg_hub_distance_m": 839.707,
+  "max_hub_distance_m": 1895.6,
+  "warnings": [
+    "Hub-spoke screening is a backup structure test, not the selected final shuttle plan."
+  ]
+}

@@ -1,0 +1,12 @@
+﻿zone_id,nearest_building,capacity_baseline,local_demand_proxy,pressure_ratio,zone_grade,fire_lane_clear
+PZ004,N022,208,2000.0,9.615384615384617,overloaded,pending_confirm
+PZ006,N001,175,1350.0,7.714285714285714,overloaded,pending_confirm
+PZ003,N022C,137,720.0,5.255474452554744,overloaded,pending_confirm
+PZ008,N012B,208,1080.0,5.1923076923076925,overloaded,pending_confirm
+PZ009,N032,172,640.0,3.72093023255814,overloaded,pending_confirm
+PZ010,N033,175,510.0,2.914285714285714,overloaded,pending_confirm
+PZ002,N011,675,1350.0,2.0,overloaded,confirmed
+PZ007,N020,1270,2125.0,1.6732283464566928,overloaded,confirmed
+PZ001,N028,875,640.0,0.7314285714285714,balanced,confirmed
+PZ013,N037,189,80.0,0.4232804232804232,balanced,confirmed
+PZ005,N043,241,0.0,0.0,spare,pending_confirm

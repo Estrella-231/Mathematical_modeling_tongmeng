@@ -1,9 +1,12 @@
 source_id,path,format,status,usable_for,notes
 S1,"A题-浙师大校园“微交通”系统的综合治理与优化设计.doc",doc,parsed,problem_requirements,"Original problem file; raw source remains in workspace root."
 S2,"workspace/extracted/problem_statement.txt",txt,readable,problem_requirements,"Extracted problem text."
-S3,"浙师大地图.png",png,readable,map_annotation,"3031x1704 image; supports manual annotation, not automatic parking-zone truth."
+S3,"workspace/data/data_raw/浙师大地图.png",png,readable,map_annotation,"3031x1704 image copied from workspace root; supports manual annotation, not automatic parking-zone truth."
 S4,"浙师大人数.png",png,readable,population_proxy,"2545x1392 image; values need manual transcription/confirmation."
 S5,"workspace/papers/STD_GBT51439_步行自行车交通规划标准_参考摘要.md",md,readable,standard_constraints,"Parking service radius and slow-traffic constraints."
 S6,"workspace/papers/STD_GB50016_消防车道关键条文摘要.md",md,readable,standard_constraints,"Fire-lane hard constraints; actual campus fire-lane geometry still missing."
 S7,"workspace/papers/related_paper_analysis.md",md,readable,method_reference,"Literature method cues only, not campus measurements."
-
+S8,"workspace/data/data_raw/class_schedule_from_user_image.csv",csv,readable,class_schedule,"Manual transcription from user-provided class schedule image in chat on 2026-05-24; original chat image is not a local raw file."
+S9,"workspace/data/data_raw/浙师大人数.png",png,readable,population_dashboard,"Student data platform screenshot copied from workspace root; contains overall totals and partial college-level chart context."
+S10,"workspace/data/data_raw/student_population_overall_from_dashboard.csv",csv,readable,population_summary,"Clearly readable overall population metrics transcribed from local dashboard screenshot."
+S11,"workspace/data/data_raw/college_population_by_college_from_user_image_template.csv",csv,template,college_population,"Template for exact college-level undergraduate/master/doctor counts from user-provided chart image; exact bar values are not visible in the image."

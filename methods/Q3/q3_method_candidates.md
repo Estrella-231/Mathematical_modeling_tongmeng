@@ -1,8 +1,8 @@
 # Q3 Method Candidate Pool
 
 > Generated: 2026-05-24 22:39:11 +08:00  
-> Status: DRAFT CANDIDATE POOL - PoC validation blocked because cleaned network, stop, and demand data do not yet exist.  
-> Gate note: This file supports `data-auditor-cleaner`, but it does not pass Gate G2 until every candidate has a runnable PoC and feasibility number.
+> Status: POC VALIDATED WITH STOP/DEMAND WARNINGS - all Q3 candidate PoCs ran on `workspace/data/data_clean/`.  
+> Gate note: Q3 has runnable PoCs and feasibility numbers, but candidate-stop feasibility and demand scale remain unconfirmed.
 
 ## 1. Subquestion Summary
 
@@ -15,7 +15,7 @@
 
 ## 2. Candidate Method Pool
 
-### Candidate M1: Set-Covering Stop Selection + Shortest-Loop Route Heuristic [DRAFT-CHOSEN-PENDING-POC]
+### Candidate M1: Set-Covering Stop Selection + Shortest-Loop Route Heuristic [CHOSEN]
 
 - **Math idea**: Select a minimum or weighted set of candidate stops that covers key buildings/demand within a walking radius. Then construct a shuttle loop through selected stops using shortest-path distances and improve the order by a simple nearest-neighbor or 2-opt heuristic.
 - **Why it fits this subquestion**: It jointly handles station coverage and route construction with transparent calculations.
@@ -35,11 +35,11 @@
 - **Data requirements**: network graph, candidate stops, demand nodes, stop feasibility flag, distance matrix, coverage radius.
 - **Literature support**: Q3-5 stop clustering/routing; Q3-6 transit network design taxonomy.
 - **Estimated implementation time**: 5-7 hours after data audit.
-- **PoC script**: `methods/Q3/poc/m1_setcover_loop_poc.py` - pending cleaned data.
-- **Feasibility number**: BLOCKED - no candidate stop/demand-node distance matrix exists yet.
-- **PoC verdict**: NOT RUN - requires `data-auditor-cleaner`.
+- **PoC script**: `methods/Q3/poc/m1_setcover_loop_poc.py` - 16 lines; runs on `candidate_stops.csv` and `building_demand.csv`.
+- **Feasibility number**: `selected=5, demand_coverage=0.522, chosen=ST05/ST03/ST10/ST07/ST08`.
+- **PoC verdict**: PASS WITH WARNING - greedy coverage works on draft stops; final use requires feasibility confirmation and distance-based coverage.
 
-### Candidate M2: Scenario-Based Timetable And Fleet Sizing [DRAFT-CHOSEN-PENDING-POC]
+### Candidate M2: Scenario-Based Timetable And Fleet Sizing [CHOSEN]
 
 - **Math idea**: Given one or more candidate routes, compute cycle time from route length, speed, dwell time, and stop count. For each peak-period demand scenario, calculate required departures, headway, load factor, and minimum fleet size under vehicle capacity and maximum-wait constraints.
 - **Why it fits this subquestion**: It directly answers vehicle deployment and timetable, which route-only methods cannot.
@@ -59,11 +59,11 @@
 - **Data requirements**: route length/cycle time, stop count, vehicle capacity, speed, dwell time, demand by period, cost coefficients.
 - **Literature support**: Q3-2 predictive optimization structure; Q3-3 headway/waiting validation.
 - **Estimated implementation time**: 3-5 hours after route data exists.
-- **PoC script**: `methods/Q3/poc/m2_timetable_fleet_poc.py` - pending cleaned data.
-- **Feasibility number**: BLOCKED - no route cycle time or period demand table exists yet.
-- **PoC verdict**: NOT RUN - requires `data-auditor-cleaner`.
+- **PoC script**: `methods/Q3/poc/m2_timetable_fleet_poc.py` - 12 lines; runs on `road_edges.csv`, `candidate_stops.csv`, `shuttle_params.csv`, and `od_demand_scenarios.csv`.
+- **Feasibility number**: `route_km=0.66, cycle_min=16.0, raw_peak_od_h=9150, fleet_estimate=INVALID_UNCALIBRATED_DEMAND`.
+- **PoC verdict**: PASS FOR PIPELINE / INVALID FOR FLEET SIZE - the timetable formula is runnable, but the previous fleet-size output was an erroneous artifact caused by treating total campus OD pressure as shuttle boardings. Fleet size must wait for an explicit shuttle capture rate or calibrated shuttle-demand scenario.
 
-### Candidate M3: Simplified Hub-and-Spoke / Loop-Plus-Branch Optimization [DRAFT-BACKUP-PENDING-POC]
+### Candidate M3: Simplified Hub-and-Spoke / Loop-Plus-Branch Optimization [BACKUP]
 
 - **Math idea**: Define one or two hub nodes and candidate branch/loop route segments. Assign demand zones to routes while minimizing weighted travel time, access distance, fleet cost, and uncovered demand under route feasibility constraints.
 - **Why it fits this subquestion**: Campus shuttle systems often benefit from loop-plus-branch or hub structures when demand is uneven.
@@ -83,9 +83,9 @@
 - **Data requirements**: route candidates, hubs, demand-zone assignment, cost weights, coverage/equity thresholds.
 - **Literature support**: Q3-1 UMich campus bus redesign; Q3-4 hub-shuttle MIP; Q3-7 equity/access constraints.
 - **Estimated implementation time**: 8-12 hours after data audit.
-- **PoC script**: `methods/Q3/poc/m3_hub_spoke_poc.py` - pending cleaned data.
-- **Feasibility number**: BLOCKED - no hub/route candidate set exists yet.
-- **PoC verdict**: NOT RUN - requires `data-auditor-cleaner`.
+- **PoC script**: `methods/Q3/poc/m3_hub_spoke_poc.py` - 20 lines; runs on `road_edges.csv` and `candidate_stops.csv`.
+- **Feasibility number**: `reachable_stops=14/14, avg_hub_dist_m=479.3, max_hub_dist_m=1210.0`.
+- **PoC verdict**: PASS - hub-distance screening is feasible; use if single-loop coverage/cycle time is poor.
 
 ## 3. Rejected Methods
 
@@ -128,4 +128,3 @@
   - Demand nodes/zones and peak-period scenario demand.
   - Shuttle capacity, speed, dwell time, cost, and maximum acceptable waiting time.
   - Q1 bottleneck links and Q2 parking-control assumptions.
-

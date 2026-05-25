@@ -1,0 +1,169 @@
+{
+  "question": "Q3",
+  "round": "round1",
+  "execution_timestamp": "2026-05-25T14:41:27+08:00",
+  "implementation_target": "python",
+  "random_seed": 2026,
+  "methods": [
+    {
+      "method_id": "M1",
+      "method_name": "set_covering_stop_selection_loop",
+      "role": "chosen_spatial_baseline",
+      "script": "code/Q3/q3_m1_stop_loop.py",
+      "status": "success_with_warning",
+      "execution_time_seconds": 0.4476,
+      "input_files": [
+        "workspace/data/data_clean/candidate_stops.csv",
+        "workspace/data/data_clean/building_demand.csv",
+        "workspace/data/data_clean/network_nodes.csv",
+        "workspace/data/data_clean/road_edges.csv"
+      ],
+      "output_files": [
+        "results/Q3/experiments/round1/tables/m1_selected_stops.csv",
+        "results/Q3/experiments/round1/tables/m1_route_sequence.csv",
+        "results/Q3/experiments/round1/tables/m1_coverage_metrics.csv",
+        "results/Q3/experiments/round1/metrics/m1_metrics.json"
+      ],
+      "figure_files": [
+        "results/Q3/experiments/round1/figures/m1_stop_coverage.png",
+        "results/Q3/experiments/round1/figures/m1_route_map.png"
+      ],
+      "metrics_summary": {
+        "status": "success_with_warning",
+        "selected_stop_count": 5,
+        "coverage_ratio": 0.5402,
+        "selected_stop_ids": [
+          "ST01",
+          "ST09",
+          "ST10",
+          "ST07",
+          "ST08"
+        ],
+        "route_cost_m_proxy": 4748.0,
+        "warnings": [
+          "All candidate stops are pending confirmation; selected stops are preliminary."
+        ]
+      },
+      "errors": [],
+      "warnings": [
+        "All candidate stops are pending confirmation; selected stops are preliminary."
+      ]
+    },
+    {
+      "method_id": "M2",
+      "method_name": "scenario_timetable_fleet_sizing",
+      "role": "chosen_service_baseline",
+      "script": "code/Q3/q3_m2_timetable_fleet.py",
+      "status": "blocked",
+      "execution_time_seconds": 0.1688,
+      "input_files": [
+        "results/Q3/experiments/round1/tables/m1_route_sequence.csv",
+        "workspace/data/data_clean/shuttle_params.csv",
+        "workspace/data/data_clean/od_demand_scenarios.csv"
+      ],
+      "output_files": [
+        "results/Q3/experiments/round1/tables/m2_timetable.csv",
+        "results/Q3/experiments/round1/tables/m2_fleet_sizing.csv",
+        "results/Q3/experiments/round1/tables/m2_load_factor.csv",
+        "results/Q3/experiments/round1/tables/m2_demand_calibration_required.csv",
+        "results/Q3/experiments/round1/metrics/m2_metrics.json"
+      ],
+      "figure_files": [
+        "results/Q3/experiments/round1/figures/m2_cycle_time_components.png"
+      ],
+      "metrics_summary": {
+        "status": "blocked",
+        "route_km": 4.748,
+        "cycle_min": 19.244,
+        "raw_peak_od_pressure_h": 9150.0,
+        "fleet_estimate_status": "INVALID_UNCALIBRATED_DEMAND",
+        "missing": [
+          "shuttle_capture_rate_mid_or_calibrated_boarding_demand"
+        ],
+        "warnings": [
+          "Raw OD pressure is not shuttle boarding demand; fleet size is blocked until demand is calibrated."
+        ]
+      },
+      "errors": [],
+      "warnings": [
+        "Raw OD pressure is not shuttle boarding demand; fleet size is blocked until demand is calibrated."
+      ]
+    },
+    {
+      "method_id": "M3",
+      "method_name": "hub_spoke_screening",
+      "role": "backup",
+      "script": "code/Q3/q3_m3_hub_spoke.py",
+      "status": "success_with_warning",
+      "execution_time_seconds": 0.4086,
+      "input_files": [
+        "workspace/data/data_clean/candidate_stops.csv",
+        "workspace/data/data_clean/network_nodes.csv",
+        "workspace/data/data_clean/road_edges.csv"
+      ],
+      "output_files": [
+        "results/Q3/experiments/round1/tables/m3_hub_route_assignment.csv",
+        "results/Q3/experiments/round1/tables/m3_route_costs.csv",
+        "results/Q3/experiments/round1/metrics/m3_metrics.json"
+      ],
+      "figure_files": [
+        "results/Q3/experiments/round1/figures/m3_hub_spoke_scheme.png",
+        "results/Q3/experiments/round1/figures/m3_coverage_vs_cost.png"
+      ],
+      "metrics_summary": {
+        "status": "success_with_warning",
+        "hub_stop_id": "ST01",
+        "reachable_stops": 14,
+        "total_stops": 14,
+        "avg_hub_distance_m": 839.707,
+        "max_hub_distance_m": 1895.6,
+        "warnings": [
+          "Hub-spoke screening is a backup structure test, not the selected final shuttle plan."
+        ]
+      },
+      "errors": [],
+      "warnings": [
+        "Hub-spoke screening is a backup structure test, not the selected final shuttle plan."
+      ]
+    }
+  ],
+  "comparison": {
+    "spatial_baseline": "M1",
+    "service_baseline": "M2",
+    "backup_structure": "M3",
+    "m2_fleet_status": "INVALID_UNCALIBRATED_DEMAND",
+    "warnings": [
+      "Q3 M2 must remain blocked until shuttle boarding demand is calibrated."
+    ]
+  },
+  "data_inputs": [
+    "workspace/data/data_clean/candidate_stops.csv",
+    "workspace/data/data_clean/building_demand.csv",
+    "workspace/data/data_clean/network_nodes.csv",
+    "workspace/data/data_clean/road_edges.csv",
+    "workspace/data/data_clean/shuttle_params.csv",
+    "workspace/data/data_clean/od_demand_scenarios.csv"
+  ],
+  "environment": {
+    "python_version": "3.13.11",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "executable": "C:\\Users\\wyc\\miniconda\\python.exe",
+    "key_dependencies": [
+      "pandas",
+      "numpy",
+      "matplotlib"
+    ]
+  },
+  "data_warnings": [
+    "Road length and width are map-scale assumptions; keep geometry sensitivity.",
+    "Parking zones include confirmed, pending_confirm, and no_parking records.",
+    "Candidate shuttle stops are pending confirmation.",
+    "Shuttle fleet size is invalid unless shuttle boarding demand is calibrated.",
+    "cost_per_km is missing; use relative vehicle-km cost only."
+  ],
+  "source_documents": [
+    "planning/model_assumptions.md",
+    "planning/symbol_table.md",
+    "workspace/data/data_clean/data_quality_audit.md"
+  ]
+}

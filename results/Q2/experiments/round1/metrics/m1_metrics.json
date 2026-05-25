@@ -1,0 +1,11 @@
+{
+  "status": "success_with_warning",
+  "slot_area_baseline_m2_per_bike": 2.4,
+  "confirmed_capacity": 3009,
+  "draft_capacity_including_pending": 4325,
+  "no_parking_zones": 2,
+  "pending_zones": 7,
+  "warnings": [
+    "Parking areas and fire-lane status are partly pending; confirmed and draft capacities are separated."
+  ]
+}

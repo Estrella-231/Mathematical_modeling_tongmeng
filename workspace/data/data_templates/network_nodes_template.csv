@@ -1,2 +1,50 @@
 node_id,name,type,x,y,zone,source_type,source_detail,confidence,notes
+N001,北1门,gate,858,130,east_campus,map_annotation,浙师大地图.png 北1门标注位置,high,东北方向校门
+N001E,北门商业街,external_poi,858,95,external,user_annotation,用户确认；北1门正外侧；含肯德基/火锅/韩餐等大量餐饮店铺,high,校外高吸引力节点；高峰期产生大量进出北1门人流；Q1/Q3需考虑此处对门口交通的压力
+N002,西门,gate,75,408,west_campus,map_annotation,浙师大地图.png 西门标注位置,high,西侧主校门
+N003,南门,gate,827,399,central,map_annotation,浙师大地图.png 南门标注位置,high,东西校区分界主门
+N004,东1门,gate,1390,562,east_campus,map_annotation,浙师大地图.png 东1门标注位置,high,东侧主校门
+N005,东2门,gate,1380,637,east_campus,map_annotation,浙师大地图.png 东2门标注位置,high,东侧次校门
+N006,西北门,gate,883,757,central,user_annotation,用户截图确认；位于数学与计算机科学学院(N032)正南侧；外侧为宽幅主干道,high,南侧偏中校门；砺行路上
+N007,北门(南区),gate,1034,757,east_campus,map_annotation,浙师大地图.png 北门(南侧)标注位置,high,地图南侧；名为北门
+N008,东北门,gate,1380,757,east_campus,map_annotation,浙师大地图.png 东北门标注位置,high,南侧东角校门
+N009,教学楼10号楼,building,152,487,west_campus,map_annotation,浙师大地图.png 教学楼10号楼标注,high,西门内侧核心教学楼
+N010,教学楼11号楼,building,152,458,west_campus,map_annotation,浙师大地图.png 教学楼11号楼标注,high,西门内侧核心教学楼
+N011,教学楼16号楼,building,290,468,west_campus,user_annotation,用户截图确认；位于化学与生命科学学院(N028)旁,high,Q1关键起点
+N012B,教学楼25号楼,building,1030,598,east_campus,user_annotation,用户截图确认；与人文学院/24号楼(N033)相连,high,Q1关键起点
+N013,教学楼2号楼,building,316,618,west_campus,map_annotation,浙师大地图.png 教学楼2号楼标注,high,
+N014,教学楼5号楼,building,289,568,west_campus,map_annotation,浙师大地图.png 教学楼5号楼标注,high,
+N015,教学楼18号楼,building,636,615,central,map_annotation,浙师大地图.png 教学楼18号楼标注,high,
+N016,教学楼23号楼,building,810,481,central,map_annotation,浙师大地图.png 教学楼23号楼标注,high,
+N017,教学楼28号楼,building,1182,668,east_campus,map_annotation,浙师大地图.png 教学楼28号楼标注,high,
+N018,桂苑公寓,dormitory,883,215,east_campus,map_annotation,浙师大地图.png 桂苑公寓标注,high,东区主宿舍
+N019,启明公寓,dormitory,920,175,east_campus,map_annotation,浙师大地图.png 启明公寓标注,high,东区主宿舍
+N020,东区宿舍群(ABCDE栋),dormitory,1050,285,east_campus,map_annotation,浙师大地图.png 东区宿舍楼群标注,medium,多栋宿舍楼群取中心点
+N021,西区宿舍(桃源楼区),dormitory,245,185,west_campus,map_annotation,浙师大地图.png 西区宿舍区域,medium,西区宿舍楼群取中心点
+N022,杏园食堂(地图标注:师大人家),canteen,498,348,central,user_annotation,用户截图确认；地图标注为师大人家,high,Q1关键目的地
+N022C,桃源食堂,canteen,245,190,west_campus,user_annotation,用户截图确认；位于西区桃源楼宿舍区内,high,西区主要食堂；Q1关键目的地
+N022B,桂苑食堂,canteen,562,398,central,user_annotation,用户截图确认；位于杏园驿站(N045)南侧；椿实路旁,high,主要学生食堂；Q1关键目的地
+N023,碌室居(东区餐饮),canteen,1404,568,east_campus,map_annotation,浙师大地图.png 碌室居标注,medium,东1门附近
+N024,邵逸夫图书馆,building,182,600,west_campus,map_annotation,浙师大地图.png 邵逸夫图书馆标注,high,
+N025,大学生活动中心,building,773,425,central,map_annotation,浙师大地图.png 大学生活动中心标注,high,
+N026,浙江师范大学体育馆,building,295,200,west_campus,map_annotation,浙师大地图.png 体育馆标注,high,西区体育馆
+N027,体育学院,building,165,323,west_campus,map_annotation,浙师大地图.png 体育学院标注,high,
+N028,化学与生命科学学院,building,262,488,west_campus,map_annotation,浙师大地图.png 化学与生命科学学院标注,high,
+N029,教师教育学院,building,450,498,central,map_annotation,浙师大地图.png 教师教育学院标注,high,
+N030,艺术学院,building,645,542,central,map_annotation,浙师大地图.png 艺术学院标注,high,
+N031,外国语学院,building,835,510,central,map_annotation,浙师大地图.png 外国语学院标注,high,
+N032,数学与计算机科学学院,building,882,602,central,user_annotation,用户截图确认；位于西北门(N006)正北侧；砺行路以南,high,与西北门几乎同一纵轴
+N033,人文学院(教学楼24号楼),building,1013,606,east_campus,user_annotation,用户确认人文学院即24号楼；与25号楼(N012B)相连,high,Q1关键起点
+N034,经济与管理学院,building,1053,531,east_campus,user_annotation,用户截图确认；位于人文学院(N033)右上方；紧邻砺行路,high,砺行路附近东侧
+N035,校史博物馆,building,965,365,east_campus,map_annotation,浙师大地图.png 校史博物馆标注,high,
+N036,行政中心,building,462,662,central,map_annotation,浙师大地图.png 行政中心标注,high,
+N037,浙师大医院,building,286,699,west_campus,map_annotation,浙师大地图.png 浙师大医院标注,high,
+N038,东体育场,building,1234,436,east_campus,map_annotation,浙师大地图.png 东体育场标注,high,大型田径跑道
+N039,游泳馆,building,1226,480,east_campus,map_annotation,浙师大地图.png 游泳馆标注,high,
+N040,孔子像(中心路口),intersection,815,463,central,map_annotation,浙师大地图.png 孔子像标注位置,high,校园中心标志物；主干道环岛附近
+N041,南门内主路口,intersection,827,420,central,map_annotation,浙师大地图.png 南门内侧路口,high,进出南门主路与内部干道交叉
+N042,西门内路口,intersection,105,408,west_campus,map_annotation,浙师大地图.png 西门内侧路口,medium,西门进入后第一个主要交叉口
+N043,行知路-椿实路交叉口,intersection,540,462,central,map_annotation,浙师大地图.png 行知路椿实路交叉区域,medium,校园中轴横向主路路口
+N044,行知路-文礼路交叉口,intersection,455,535,west_campus,map_annotation,浙师大地图.png 行知路文礼路交叉区域,medium,
+N045,校园快递服务中心(杏园驿站),building,558,365,central,map_annotation,浙师大地图.png 杏园驿站标注,high,
 

@@ -1,0 +1,10 @@
+{
+  "status": "success_with_warning",
+  "served_demand_proxy": 3740.0,
+  "local_demand_proxy": 10495.0,
+  "coverage_ratio": 0.3564,
+  "proxy_based": true,
+  "warnings": [
+    "Allocation uses nearest_building proxy; no full zone-building distance matrix is available."
+  ]
+}

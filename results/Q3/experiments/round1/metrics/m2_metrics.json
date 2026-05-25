@@ -1,0 +1,13 @@
+{
+  "status": "blocked",
+  "route_km": 4.748,
+  "cycle_min": 19.244,
+  "raw_peak_od_pressure_h": 9150.0,
+  "fleet_estimate_status": "INVALID_UNCALIBRATED_DEMAND",
+  "missing": [
+    "shuttle_capture_rate_mid_or_calibrated_boarding_demand"
+  ],
+  "warnings": [
+    "Raw OD pressure is not shuttle boarding demand; fleet size is blocked until demand is calibrated."
+  ]
+}

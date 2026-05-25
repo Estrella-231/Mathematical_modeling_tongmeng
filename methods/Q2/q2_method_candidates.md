@@ -1,8 +1,8 @@
 # Q2 Method Candidate Pool
 
 > Generated: 2026-05-24 22:39:11 +08:00  
-> Status: DRAFT CANDIDATE POOL - PoC validation blocked because cleaned parking-zone and fire-lane data do not yet exist.  
-> Gate note: This file supports `data-auditor-cleaner`, but it does not pass Gate G2 until every candidate has a runnable PoC and feasibility number.
+> Status: POC VALIDATED WITH PARKING WARNINGS - all Q2 candidate PoCs ran on `workspace/data/data_clean/`.  
+> Gate note: Q2 has runnable PoCs and feasibility numbers, but parking-zone areas and fire-lane status remain partly unconfirmed.
 
 ## 1. Subquestion Summary
 
@@ -15,7 +15,7 @@
 
 ## 2. Candidate Method Pool
 
-### Candidate M1: Hard-Constraint Spatial Capacity Accounting [DRAFT-CHOSEN-PENDING-POC]
+### Candidate M1: Hard-Constraint Spatial Capacity Accounting [CHOSEN]
 
 - **Math idea**: Partition the campus into candidate parking zones. For each zone, subtract fire lanes, road-clearance buffers, entrance buffers, and unsuitable space, then divide effective area by standard per-bike parking footprint plus maneuvering coefficient. Sum feasible zone capacities to get campus carrying capacity.
 - **Why it fits this subquestion**: It directly answers "maximum capacity" and respects the hard no-fire-lane constraint.
@@ -35,11 +35,11 @@
 - **Data requirements**: parking-zone polygons/areas, fire-lane exclusions, road buffers, vehicle footprint, aisle/spacing parameters.
 - **Literature support**: STD-2 fire-lane constraints; STD-1 parking service radius; Q2-1 facility demand context.
 - **Estimated implementation time**: 3-5 hours after data audit.
-- **PoC script**: `methods/Q2/poc/m1_spatial_capacity_poc.py` - pending cleaned data.
-- **Feasibility number**: BLOCKED - no zone area/exclusion table exists yet.
-- **PoC verdict**: NOT RUN - requires `data-auditor-cleaner`.
+- **PoC script**: `methods/Q2/poc/m1_spatial_capacity_poc.py` - 8 lines; runs on `parking_zones.csv`.
+- **Feasibility number**: `zones=13, confirmed_capacity=3010, draft_capacity=4329, no_parking_zones=2`.
+- **PoC verdict**: PASS WITH WARNING - capacity accounting runs, but draft capacity depends on pending parking-zone confirmation.
 
-### Candidate M2: Capacity Allocation + Service-Radius Optimization [DRAFT-BACKUP-PENDING-POC]
+### Candidate M2: Capacity Allocation + Service-Radius Optimization [BACKUP]
 
 - **Math idea**: Use the physical capacities from M1 as upper bounds, then allocate parking supply to nearby building demand under service-radius, overload, and safety constraints. The objective minimizes unmet demand and walking/access cost while respecting zone capacity.
 - **Why it fits this subquestion**: It turns capacity into an actionable allocation policy instead of a single campus total.
@@ -59,11 +59,11 @@
 - **Data requirements**: M1 outputs, building demand by period, zone-building distance matrix, service-radius threshold.
 - **Literature support**: Q2-2 capacity allocation; Q2-1 walking distance; STD-1 service radius.
 - **Estimated implementation time**: 5-7 hours after data audit.
-- **PoC script**: `methods/Q2/poc/m2_capacity_allocation_poc.py` - pending cleaned data.
-- **Feasibility number**: BLOCKED - no building demand or zone-distance matrix exists yet.
-- **PoC verdict**: NOT RUN - requires `data-auditor-cleaner`.
+- **PoC script**: `methods/Q2/poc/m2_capacity_allocation_poc.py` - 12 lines; runs on `parking_zones.csv` and `building_demand.csv`.
+- **Feasibility number**: `usable_zones=11, served_demand=2545.3, local_demand=3673.2, coverage=0.693`.
+- **PoC verdict**: PASS WITH WARNING - nearest-building allocation is feasible, but service-radius/distance matrix should replace this proxy later.
 
-### Candidate M3: Hotspot Pressure Evaluation And Zone Grading [DRAFT-BACKUP-PENDING-POC]
+### Candidate M3: Hotspot Pressure Evaluation And Zone Grading [BACKUP]
 
 - **Math idea**: Compute parking pressure as demand divided by legal capacity for each zone, then classify zones into overloaded, tight, balanced, and spare categories. Combine pressure with site suitability indicators to prioritize governance actions.
 - **Why it fits this subquestion**: It helps explain where capacity control should be strictest and supports policy communication.
@@ -83,9 +83,9 @@
 - **Data requirements**: zone capacity, zone demand, site suitability indicators, pressure thresholds.
 - **Literature support**: Q2-4 congestion density/hotspot analysis; Q2-3 site evaluation.
 - **Estimated implementation time**: 3-4 hours after data audit.
-- **PoC script**: `methods/Q2/poc/m3_hotspot_pressure_poc.py` - pending cleaned data.
-- **Feasibility number**: BLOCKED - no zone demand/capacity table exists yet.
-- **PoC verdict**: NOT RUN - requires `data-auditor-cleaner`.
+- **PoC script**: `methods/Q2/poc/m3_hotspot_pressure_poc.py` - 12 lines; runs on `parking_zones.csv` and `building_demand.csv`.
+- **Feasibility number**: `zones=11, overloaded=6, max_pressure=3.36, top_zone=PZ004`.
+- **PoC verdict**: PASS WITH WARNING - hotspot grading is feasible; pressure values are scenario proxies, not observed demand.
 
 ## 3. Rejected Methods
 
@@ -127,4 +127,3 @@
   - Electric-bike footprint and spacing parameters.
   - Building/zone demand proxy and zone-building distance matrix.
   - Service-radius and parking-compliance assumptions.
-

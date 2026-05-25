@@ -1,0 +1,4 @@
+﻿period,raw_od_pressure_h,shuttle_capture_rate_mid,shuttle_demand_h,vehicle_capacity_mid,required_buses,fleet_estimate_status
+evening_peak,5760.0,,,12.0,,INVALID_UNCALIBRATED_DEMAND
+morning_peak,2770.0,,,12.0,,INVALID_UNCALIBRATED_DEMAND
+noon_peak,9150.0,,,12.0,,INVALID_UNCALIBRATED_DEMAND

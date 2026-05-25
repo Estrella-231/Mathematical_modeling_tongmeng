@@ -1,0 +1,10 @@
+{
+  "status": "success_with_warning",
+  "total_conflict_score": 3605.0856,
+  "top_edge": "E024",
+  "top_score": 191.763,
+  "top5_share": 0.2222,
+  "warnings": [
+    "Conflict score is a link-level proxy, not a microscopic mixed-flow simulation."
+  ]
+}

@@ -1,0 +1,154 @@
+{
+  "question": "Q1",
+  "round": "round1",
+  "execution_timestamp": "2026-05-25T14:41:23+08:00",
+  "implementation_target": "python",
+  "random_seed": 2026,
+  "methods": [
+    {
+      "method_id": "M1",
+      "method_name": "link_cost_graph_assignment",
+      "role": "chosen",
+      "script": "code/Q1/q1_m1_graph_assignment.py",
+      "status": "success_with_warning",
+      "execution_time_seconds": 0.473,
+      "input_files": [
+        "workspace/data/data_clean/network_nodes.csv",
+        "workspace/data/data_clean/road_edges.csv",
+        "workspace/data/data_clean/od_demand_scenarios.csv"
+      ],
+      "output_files": [
+        "results/Q1/experiments/round1/tables/m1_od_paths.csv",
+        "results/Q1/experiments/round1/tables/m1_link_flows.csv",
+        "results/Q1/experiments/round1/tables/m1_before_after_metrics.csv",
+        "results/Q1/experiments/round1/metrics/m1_metrics.json"
+      ],
+      "figure_files": [
+        "results/Q1/experiments/round1/figures/m1_network_paths.png",
+        "results/Q1/experiments/round1/figures/m1_link_saturation.png"
+      ],
+      "metrics_summary": {
+        "status": "success_with_warning",
+        "reachable_od": 144,
+        "total_od": 144,
+        "avg_path_cost_m_proxy": 779.807,
+        "max_path_cost_m_proxy": 2002.6,
+        "max_saturation_proxy": 9.0545,
+        "top_saturation_edge": "E024",
+        "warnings": [
+          "Road lengths and widths are map-scale assumptions; saturation is a planning proxy."
+        ]
+      },
+      "errors": [],
+      "warnings": [
+        "Road lengths and widths are map-scale assumptions; saturation is a planning proxy."
+      ]
+    },
+    {
+      "method_id": "M2",
+      "method_name": "mixed_flow_conflict_score",
+      "role": "backup_validation",
+      "script": "code/Q1/q1_m2_conflict_score.py",
+      "status": "success_with_warning",
+      "execution_time_seconds": 0.4076,
+      "input_files": [
+        "workspace/data/data_clean/road_edges.csv",
+        "results/Q1/experiments/round1/tables/m1_link_flows.csv"
+      ],
+      "output_files": [
+        "results/Q1/experiments/round1/tables/m2_conflict_scores.csv",
+        "results/Q1/experiments/round1/tables/m2_bottleneck_rank.csv",
+        "results/Q1/experiments/round1/metrics/m2_metrics.json"
+      ],
+      "figure_files": [
+        "results/Q1/experiments/round1/figures/m2_conflict_bar.png",
+        "results/Q1/experiments/round1/figures/m2_conflict_map.png"
+      ],
+      "metrics_summary": {
+        "status": "success_with_warning",
+        "total_conflict_score": 3605.0856,
+        "top_edge": "E024",
+        "top_score": 191.763,
+        "top5_share": 0.2222,
+        "warnings": [
+          "Conflict score is a link-level proxy, not a microscopic mixed-flow simulation."
+        ]
+      },
+      "errors": [],
+      "warnings": [
+        "Conflict score is a link-level proxy, not a microscopic mixed-flow simulation."
+      ]
+    },
+    {
+      "method_id": "M3",
+      "method_name": "multi_objective_traffic_organization",
+      "role": "backup_scenario",
+      "script": "code/Q1/q1_m3_traffic_org.py",
+      "status": "success_with_warning",
+      "execution_time_seconds": 0.3686,
+      "input_files": [
+        "results/Q1/experiments/round1/tables/m1_link_flows.csv",
+        "results/Q1/experiments/round1/tables/m2_conflict_scores.csv"
+      ],
+      "output_files": [
+        "results/Q1/experiments/round1/tables/m3_traffic_org_solution.csv",
+        "results/Q1/experiments/round1/tables/m3_weight_sensitivity.csv",
+        "results/Q1/experiments/round1/metrics/m3_metrics.json"
+      ],
+      "figure_files": [
+        "results/Q1/experiments/round1/figures/m3_selected_measures.png",
+        "results/Q1/experiments/round1/figures/m3_tradeoff_curve.png"
+      ],
+      "metrics_summary": {
+        "status": "success_with_warning",
+        "base_objective": 6603.5906,
+        "plan_objective": 6215.0124,
+        "improvement_pct": 5.8843,
+        "changed_edges": 10,
+        "warnings": [
+          "Draft intervention scenario only; final traffic measures need manual confirmation."
+        ]
+      },
+      "errors": [],
+      "warnings": [
+        "Draft intervention scenario only; final traffic measures need manual confirmation."
+      ]
+    }
+  ],
+  "comparison": {
+    "baseline_method": "M1",
+    "validation_method": "M2",
+    "scenario_method": "M3",
+    "m3_improvement_pct": 5.8843,
+    "warnings": [
+      "M3 is a draft intervention scenario, not a finalized traffic plan."
+    ]
+  },
+  "data_inputs": [
+    "workspace/data/data_clean/network_nodes.csv",
+    "workspace/data/data_clean/road_edges.csv",
+    "workspace/data/data_clean/od_demand_scenarios.csv"
+  ],
+  "environment": {
+    "python_version": "3.13.11",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "executable": "C:\\Users\\wyc\\miniconda\\python.exe",
+    "key_dependencies": [
+      "pandas",
+      "numpy",
+      "matplotlib"
+    ]
+  },
+  "data_warnings": [
+    "Road length and width are map-scale assumptions; keep geometry sensitivity.",
+    "Parking zones include confirmed, pending_confirm, and no_parking records.",
+    "Candidate shuttle stops are pending confirmation.",
+    "Shuttle fleet size is invalid unless shuttle boarding demand is calibrated.",
+    "cost_per_km is missing; use relative vehicle-km cost only."
+  ],
+  "source_documents": [
+    "planning/model_assumptions.md",
+    "planning/symbol_table.md",
+    "workspace/data/data_clean/data_quality_audit.md"
+  ]
+}

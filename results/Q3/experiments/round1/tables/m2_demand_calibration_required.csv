@@ -1,0 +1,2 @@
+﻿missing_parameter,reason,required_action
+shuttle_capture_rate_mid_or_calibrated_boarding_demand,raw campus OD pressure cannot be treated as shuttle boardings,define shuttle capture rate or calibrated demand-transfer scenario

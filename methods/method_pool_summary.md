@@ -1,7 +1,8 @@
 # Method Pool Summary
 
 > Generated: 2026-05-24 22:39:11 +08:00  
-> Status: DRAFT - candidate ideas are structured, but PoC validation is blocked until `data-auditor-cleaner` produces cleaned data slices.
+> Updated: 2026-05-25 14:06:39 +08:00  
+> Status: Q1-Q3 POC VALIDATED WITH WARNINGS - PoC scripts and feasibility numbers exist for Q1-Q3. Q4 remains blocked until upstream final results exist.
 
 ## Summary Table
 
@@ -18,9 +19,9 @@
 |-------------|----------------|--------|
 | Per-question candidate files | Created | `methods/Q1` to `methods/Q4` candidate files exist. |
 | Baselines designated | Created | Each file designates a baseline. |
-| PoC scripts | Blocked | Cleaned data slices do not exist yet. |
-| Feasibility numbers | Blocked | Running PoCs now would require fabricated or synthetic data. |
-| At least one `[CHOSEN]` candidate per subquestion with PoC PASS | Not satisfied | Candidates are draft-priority only until PoCs run. |
+| PoC scripts | Done for Q1-Q3 | 9 scripts exist under `methods/Q1/poc/`, `methods/Q2/poc/`, and `methods/Q3/poc/`. |
+| Feasibility numbers | Done for Q1-Q3 | Q1-Q3 candidate pool files record concrete PoC outputs. |
+| At least one `[CHOSEN]` candidate per subquestion with PoC PASS | Satisfied for Q1-Q3 | Q4 remains blocked because it depends on final upstream result tables. |
 
 ## Data Auditor Handoff
 
@@ -38,7 +39,6 @@ The next workflow step should be `data-auditor-cleaner`, focused on producing th
 
 ## Recommended Next Skill
 
-`data-auditor-cleaner`
+`symbol-table-builder`
 
-Purpose: turn the campus map, population screenshot, problem assumptions, and standard constraints into the cleaned data slices required by PoC scripts.
-
+Purpose: finalize the global notation based on PoC-validated Q1-Q3 method candidates, then rerun `model-assumptions-builder`.

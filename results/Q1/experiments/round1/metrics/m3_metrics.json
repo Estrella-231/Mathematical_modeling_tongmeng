@@ -1,0 +1,10 @@
+{
+  "status": "success_with_warning",
+  "base_objective": 6603.5906,
+  "plan_objective": 6215.0124,
+  "improvement_pct": 5.8843,
+  "changed_edges": 10,
+  "warnings": [
+    "Draft intervention scenario only; final traffic measures need manual confirmation."
+  ]
+}

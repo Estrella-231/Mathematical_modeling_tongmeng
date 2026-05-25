@@ -1,0 +1,12 @@
+{
+  "status": "success_with_warning",
+  "reachable_od": 144,
+  "total_od": 144,
+  "avg_path_cost_m_proxy": 779.807,
+  "max_path_cost_m_proxy": 2002.6,
+  "max_saturation_proxy": 9.0545,
+  "top_saturation_edge": "E024",
+  "warnings": [
+    "Road lengths and widths are map-scale assumptions; saturation is a planning proxy."
+  ]
+}

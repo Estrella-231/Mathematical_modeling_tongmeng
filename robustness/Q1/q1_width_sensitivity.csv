@@ -1,0 +1,6 @@
+﻿width_scale,reachable_od,total_od,avg_path_cost_proxy,max_saturation_proxy,top_saturation_edge
+0.8,144,144,813.387,11.3181,E024
+0.9,144,144,795.674,10.0605,E024
+1.0,144,144,779.807,9.0545,E024
+1.1,144,144,779.287,8.2313,E024
+1.2,144,144,778.767,7.5454,E024

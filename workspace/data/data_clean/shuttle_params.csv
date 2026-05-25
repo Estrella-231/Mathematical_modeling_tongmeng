@@ -1,0 +1,9 @@
+param,value,unit,source_type,source_detail,confidence,notes
+vehicle_capacity_low,10,seats,problem_statement,题面给出接驳车10-15座示例,medium,低容量情景
+vehicle_capacity_mid,12,seats,assumption,题面10-15座范围内取中间值,medium,基准容量情景；后续敏感性分析
+vehicle_capacity_high,15,seats,problem_statement,题面给出接驳车10-15座示例,medium,高容量情景
+speed_kmh,20,km/h,problem_statement,题面给出校园限速20km/h示例,medium,基准运行速度；实际应考虑停靠和转弯折减
+dwell_time_min,1,min,assumption,校园接驳车单站上下客时间预设,low,需根据站点数量做敏感性分析
+max_wait_peak_min,10,min,assumption,高峰期最大可接受等待时间预设,low,Q3服务水平约束
+max_wait_offpeak_min,15,min,assumption,平峰/晚间最大可接受等待时间预设,low,Q3服务水平约束
+cost_per_km,,CNY/km,missing,未提供运营成本口径,low,暂缺；不要编造成本，若无数据可用相对成本或车辆公里数

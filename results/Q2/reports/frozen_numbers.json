@@ -1,0 +1,191 @@
+{
+  "subquestion": "Q2",
+  "frozen_at": "2026-05-25T15:55:00+08:00",
+  "frozen_by_skill": "solution-package-builder",
+  "source_method": "M1 hard-constraint spatial capacity with M3 hotspot support",
+  "code_source_files": [
+    {
+      "path": "code/Q2/q2_m1_spatial_capacity.py",
+      "mtime": "2026-05-25T14:40:45+08:00"
+    },
+    {
+      "path": "code/Q2/q2_m2_capacity_allocation.py",
+      "mtime": "2026-05-25T14:40:45+08:00"
+    },
+    {
+      "path": "code/Q2/q2_m3_hotspot_pressure.py",
+      "mtime": "2026-05-25T14:40:45+08:00"
+    }
+  ],
+  "claims": [
+    {
+      "id": "q2_slot_area_baseline",
+      "label": "Baseline slot area",
+      "value": 2.4,
+      "unit": "m2/bike",
+      "precision_for_paper": 1,
+      "source_file": "results/Q2/experiments/round1/run_summary.json",
+      "source_locator": "methods[M1].metrics_summary.slot_area_baseline_m2_per_bike",
+      "verified_against": "results/Q2/reports/q2_final_result_analysis.md:section 2"
+    },
+    {
+      "id": "q2_confirmed_capacity",
+      "label": "Confirmed baseline capacity",
+      "value": 3009,
+      "unit": "bikes",
+      "precision_for_paper": 0,
+      "source_file": "results/Q2/experiments/round1/run_summary.json",
+      "source_locator": "methods[M1].metrics_summary.confirmed_capacity",
+      "verified_against": "results/Q2/reports/q2_final_result_analysis.md:section 2"
+    },
+    {
+      "id": "q2_draft_capacity_including_pending",
+      "label": "Draft capacity including pending zones",
+      "value": 4325,
+      "unit": "bikes",
+      "precision_for_paper": 0,
+      "source_file": "results/Q2/experiments/round1/run_summary.json",
+      "source_locator": "methods[M1].metrics_summary.draft_capacity_including_pending",
+      "verified_against": "results/Q2/reports/q2_final_result_analysis.md:section 2"
+    },
+    {
+      "id": "q2_pending_zones",
+      "label": "Pending zones",
+      "value": 7,
+      "unit": "zones",
+      "precision_for_paper": 0,
+      "source_file": "results/Q2/experiments/round1/run_summary.json",
+      "source_locator": "methods[M1].metrics_summary.pending_zones",
+      "verified_against": "results/Q2/reports/q2_final_result_analysis.md:section 2"
+    },
+    {
+      "id": "q2_no_parking_zones",
+      "label": "No-parking zones",
+      "value": 2,
+      "unit": "zones",
+      "precision_for_paper": 0,
+      "source_file": "results/Q2/experiments/round1/run_summary.json",
+      "source_locator": "methods[M1].metrics_summary.no_parking_zones",
+      "verified_against": "results/Q2/reports/q2_final_result_analysis.md:section 2"
+    },
+    {
+      "id": "q2_m2_served_demand_proxy",
+      "label": "M2 served demand proxy",
+      "value": 3740.0,
+      "unit": "proxy demand",
+      "precision_for_paper": 1,
+      "source_file": "results/Q2/experiments/round1/run_summary.json",
+      "source_locator": "methods[M2].metrics_summary.served_demand_proxy",
+      "verified_against": "results/Q2/reports/q2_final_result_analysis.md:section 2"
+    },
+    {
+      "id": "q2_m2_local_demand_proxy",
+      "label": "M2 local demand proxy",
+      "value": 10495.0,
+      "unit": "proxy demand",
+      "precision_for_paper": 1,
+      "source_file": "results/Q2/experiments/round1/run_summary.json",
+      "source_locator": "methods[M2].metrics_summary.local_demand_proxy",
+      "verified_against": "results/Q2/reports/q2_final_result_analysis.md:section 2"
+    },
+    {
+      "id": "q2_m2_coverage_ratio",
+      "label": "M2 coverage ratio",
+      "value": 0.3564,
+      "unit": "ratio",
+      "precision_for_paper": 4,
+      "source_file": "results/Q2/experiments/round1/run_summary.json",
+      "source_locator": "methods[M2].metrics_summary.coverage_ratio",
+      "verified_against": "results/Q2/reports/q2_final_result_analysis.md:section 2"
+    },
+    {
+      "id": "q2_overloaded_count",
+      "label": "Overloaded zone count",
+      "value": 8,
+      "unit": "zones",
+      "precision_for_paper": 0,
+      "source_file": "results/Q2/experiments/round1/run_summary.json",
+      "source_locator": "methods[M3].metrics_summary.overloaded_count",
+      "verified_against": "results/Q2/reports/q2_final_result_analysis.md:section 2"
+    },
+    {
+      "id": "q2_max_pressure_ratio",
+      "label": "Maximum pressure ratio",
+      "value": 9.6154,
+      "unit": "ratio proxy",
+      "precision_for_paper": 4,
+      "source_file": "results/Q2/experiments/round1/run_summary.json",
+      "source_locator": "methods[M3].metrics_summary.max_pressure_ratio",
+      "verified_against": "results/Q2/reports/q2_final_result_analysis.md:section 2"
+    },
+    {
+      "id": "q2_top_hotspot",
+      "label": "Top hotspot",
+      "value": "PZ004",
+      "unit": "zone id",
+      "source_file": "results/Q2/experiments/round1/run_summary.json",
+      "source_locator": "methods[M3].metrics_summary.top_zone",
+      "verified_against": "results/Q2/reports/q2_final_result_analysis.md:section 2"
+    },
+    {
+      "id": "q2_confirmed_capacity_min",
+      "label": "Confirmed capacity lower bound under footprint sensitivity",
+      "value": 2407,
+      "unit": "bikes",
+      "precision_for_paper": 0,
+      "source_file": "robustness/Q2/q2_capacity_footprint_sensitivity.csv",
+      "source_locator": "row slot_area_m2_per_bike=3.0, column=confirmed_capacity",
+      "verified_against": "results/Q2/reports/q2_final_result_analysis.md:section 2"
+    },
+    {
+      "id": "q2_confirmed_capacity_max",
+      "label": "Confirmed capacity upper bound under footprint sensitivity",
+      "value": 3439,
+      "unit": "bikes",
+      "precision_for_paper": 0,
+      "source_file": "robustness/Q2/q2_capacity_footprint_sensitivity.csv",
+      "source_locator": "row slot_area_m2_per_bike=2.1, column=confirmed_capacity",
+      "verified_against": "results/Q2/reports/q2_final_result_analysis.md:section 2"
+    },
+    {
+      "id": "q2_draft_capacity_min",
+      "label": "Draft capacity lower bound under footprint sensitivity",
+      "value": 3460,
+      "unit": "bikes",
+      "precision_for_paper": 0,
+      "source_file": "robustness/Q2/q2_capacity_footprint_sensitivity.csv",
+      "source_locator": "row slot_area_m2_per_bike=3.0, column=draft_capacity_including_pending",
+      "verified_against": "results/Q2/reports/q2_final_result_analysis.md:section 2"
+    },
+    {
+      "id": "q2_draft_capacity_max",
+      "label": "Draft capacity upper bound under footprint sensitivity",
+      "value": 4945,
+      "unit": "bikes",
+      "precision_for_paper": 0,
+      "source_file": "robustness/Q2/q2_capacity_footprint_sensitivity.csv",
+      "source_locator": "row slot_area_m2_per_bike=2.1, column=draft_capacity_including_pending",
+      "verified_against": "results/Q2/reports/q2_final_result_analysis.md:section 2"
+    },
+    {
+      "id": "q2_slot_area_min",
+      "label": "Minimum slot area tested",
+      "value": 2.1,
+      "unit": "m2/bike",
+      "precision_for_paper": 1,
+      "source_file": "robustness/Q2/q2_capacity_footprint_sensitivity.csv",
+      "source_locator": "column=slot_area_m2_per_bike, min",
+      "verified_against": "results/Q2/reports/q2_final_result_analysis.md:section 2"
+    },
+    {
+      "id": "q2_slot_area_max",
+      "label": "Maximum slot area tested",
+      "value": 3.0,
+      "unit": "m2/bike",
+      "precision_for_paper": 1,
+      "source_file": "robustness/Q2/q2_capacity_footprint_sensitivity.csv",
+      "source_locator": "column=slot_area_m2_per_bike, max",
+      "verified_against": "results/Q2/reports/q2_final_result_analysis.md:section 2"
+    }
+  ]
+}

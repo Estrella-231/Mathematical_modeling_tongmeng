@@ -1,0 +1,4 @@
+﻿period,route_km,stop_count,cycle_min,max_wait_min,headway_min,status
+evening_peak,4.748,5,19.244,10.0,,blocked_missing_shuttle_capture_rate
+morning_peak,4.748,5,19.244,10.0,,blocked_missing_shuttle_capture_rate
+noon_peak,4.748,5,19.244,10.0,,blocked_missing_shuttle_capture_rate

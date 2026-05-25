@@ -1,0 +1,12 @@
+﻿zone_id,nearest_building,fire_lane_clear,capacity_baseline,local_demand_proxy,served_demand_proxy,unmet_demand_proxy,utilization_proxy,allocation_status,overload_ratio,pressure_ratio,zone_grade
+PZ004,N022,pending_confirm,208,2000.0,208.0,1792.0,1.0,proxy_allocated,9.615384615384617,9.615384615384617,overloaded
+PZ006,N001,pending_confirm,175,1350.0,175.0,1175.0,1.0,proxy_allocated,7.714285714285714,7.714285714285714,overloaded
+PZ003,N022C,pending_confirm,137,720.0,137.0,583.0,1.0,proxy_allocated,5.255474452554744,5.255474452554744,overloaded
+PZ008,N012B,pending_confirm,208,1080.0,208.0,872.0,1.0,proxy_allocated,5.1923076923076925,5.1923076923076925,overloaded
+PZ009,N032,pending_confirm,172,640.0,172.0,468.0,1.0,proxy_allocated,3.72093023255814,3.72093023255814,overloaded
+PZ010,N033,pending_confirm,175,510.0,175.0,335.0,1.0,proxy_allocated,2.914285714285714,2.914285714285714,overloaded
+PZ002,N011,confirmed,675,1350.0,675.0,675.0,1.0,proxy_allocated,2.0,2.0,overloaded
+PZ007,N020,confirmed,1270,2125.0,1270.0,855.0,1.0,proxy_allocated,1.6732283464566928,1.6732283464566928,overloaded
+PZ001,N028,confirmed,875,640.0,640.0,0.0,0.7314,proxy_allocated,0.7314285714285714,0.7314285714285714,balanced
+PZ013,N037,confirmed,189,80.0,80.0,0.0,0.4233,proxy_allocated,0.4232804232804232,0.4232804232804232,balanced
+PZ005,N043,pending_confirm,241,0.0,0.0,0.0,0.0,proxy_allocated,0.0,0.0,spare

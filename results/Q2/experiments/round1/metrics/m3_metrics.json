@@ -1,0 +1,15 @@
+{
+  "status": "success_with_warning",
+  "overloaded_count": 8,
+  "max_pressure_ratio": 9.6154,
+  "top_zone": "PZ004",
+  "thresholds": {
+    "overloaded": ">=1.0",
+    "tight": "0.8-1.0",
+    "balanced": "0.4-0.8",
+    "spare": "<0.4"
+  },
+  "warnings": [
+    "Pressure values are scenario proxies, not observed parking counts."
+  ]
+}

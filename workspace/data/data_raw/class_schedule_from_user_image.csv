@@ -1,0 +1,15 @@
+period_id,day_part_cn,day_part_en,start_time,end_time,duration_min,source_type,source_detail,confidence,notes
+1,上午,morning,08:00,08:40,40,user_image_transcription,User-provided class schedule image in chat on 2026-05-24,high,第1节
+2,上午,morning,08:45,09:25,40,user_image_transcription,User-provided class schedule image in chat on 2026-05-24,high,第2节
+3,上午,morning,09:40,10:20,40,user_image_transcription,User-provided class schedule image in chat on 2026-05-24,high,第3节
+4,上午,morning,10:35,11:15,40,user_image_transcription,User-provided class schedule image in chat on 2026-05-24,high,第4节
+5,上午,morning,11:20,12:00,40,user_image_transcription,User-provided class schedule image in chat on 2026-05-24,high,第5节
+6,下午,afternoon,14:00,14:40,40,user_image_transcription,User-provided class schedule image in chat on 2026-05-24,high,第6节
+7,下午,afternoon,14:45,15:25,40,user_image_transcription,User-provided class schedule image in chat on 2026-05-24,high,第7节
+8,下午,afternoon,15:40,16:20,40,user_image_transcription,User-provided class schedule image in chat on 2026-05-24,high,第8节
+9,下午,afternoon,16:30,17:10,40,user_image_transcription,User-provided class schedule image in chat on 2026-05-24,high,第9节
+10,晚上,evening,18:00,18:40,40,user_image_transcription,User-provided class schedule image in chat on 2026-05-24,high,第10节
+11,晚上,evening,18:45,19:25,40,user_image_transcription,User-provided class schedule image in chat on 2026-05-24,high,第11节
+12,晚上,evening,19:40,20:20,40,user_image_transcription,User-provided class schedule image in chat on 2026-05-24,high,第12节
+13,晚上,evening,20:30,21:10,40,user_image_transcription,User-provided class schedule image in chat on 2026-05-24,high,第13节
+

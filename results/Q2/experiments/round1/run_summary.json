@@ -1,0 +1,154 @@
+{
+  "question": "Q2",
+  "round": "round1",
+  "execution_timestamp": "2026-05-25T14:41:25+08:00",
+  "implementation_target": "python",
+  "random_seed": 2026,
+  "methods": [
+    {
+      "method_id": "M1",
+      "method_name": "hard_constraint_spatial_capacity",
+      "role": "chosen",
+      "script": "code/Q2/q2_m1_spatial_capacity.py",
+      "status": "success_with_warning",
+      "execution_time_seconds": 0.4077,
+      "input_files": [
+        "workspace/data/data_clean/parking_zones.csv"
+      ],
+      "output_files": [
+        "results/Q2/experiments/round1/tables/m1_zone_capacity.csv",
+        "results/Q2/experiments/round1/tables/m1_capacity_sensitivity.csv",
+        "results/Q2/experiments/round1/metrics/m1_metrics.json"
+      ],
+      "figure_files": [
+        "results/Q2/experiments/round1/figures/m1_capacity_by_zone.png",
+        "results/Q2/experiments/round1/figures/m1_capacity_sensitivity.png"
+      ],
+      "metrics_summary": {
+        "status": "success_with_warning",
+        "slot_area_baseline_m2_per_bike": 2.4,
+        "confirmed_capacity": 3009,
+        "draft_capacity_including_pending": 4325,
+        "no_parking_zones": 2,
+        "pending_zones": 7,
+        "warnings": [
+          "Parking areas and fire-lane status are partly pending; confirmed and draft capacities are separated."
+        ]
+      },
+      "errors": [],
+      "warnings": [
+        "Parking areas and fire-lane status are partly pending; confirmed and draft capacities are separated."
+      ]
+    },
+    {
+      "method_id": "M2",
+      "method_name": "capacity_allocation_service_radius_proxy",
+      "role": "backup",
+      "script": "code/Q2/q2_m2_capacity_allocation.py",
+      "status": "success_with_warning",
+      "execution_time_seconds": 0.3832,
+      "input_files": [
+        "results/Q2/experiments/round1/tables/m1_zone_capacity.csv",
+        "workspace/data/data_clean/building_demand.csv"
+      ],
+      "output_files": [
+        "results/Q2/experiments/round1/tables/m2_capacity_allocation.csv",
+        "results/Q2/experiments/round1/tables/m2_zone_overload.csv",
+        "results/Q2/experiments/round1/metrics/m2_metrics.json"
+      ],
+      "figure_files": [
+        "results/Q2/experiments/round1/figures/m2_supply_demand.png",
+        "results/Q2/experiments/round1/figures/m2_overload_ratio.png"
+      ],
+      "metrics_summary": {
+        "status": "success_with_warning",
+        "served_demand_proxy": 3740.0,
+        "local_demand_proxy": 10495.0,
+        "coverage_ratio": 0.3564,
+        "proxy_based": true,
+        "warnings": [
+          "Allocation uses nearest_building proxy; no full zone-building distance matrix is available."
+        ]
+      },
+      "errors": [],
+      "warnings": [
+        "Allocation uses nearest_building proxy; no full zone-building distance matrix is available."
+      ]
+    },
+    {
+      "method_id": "M3",
+      "method_name": "hotspot_pressure_zone_grading",
+      "role": "backup_reporting",
+      "script": "code/Q2/q2_m3_hotspot_pressure.py",
+      "status": "success_with_warning",
+      "execution_time_seconds": 0.3327,
+      "input_files": [
+        "results/Q2/experiments/round1/tables/m2_zone_overload.csv"
+      ],
+      "output_files": [
+        "results/Q2/experiments/round1/tables/m3_hotspot_pressure.csv",
+        "results/Q2/experiments/round1/tables/m3_zone_grade.csv",
+        "results/Q2/experiments/round1/metrics/m3_metrics.json"
+      ],
+      "figure_files": [
+        "results/Q2/experiments/round1/figures/m3_pressure_distribution.png",
+        "results/Q2/experiments/round1/figures/m3_hotspot_grade.png"
+      ],
+      "metrics_summary": {
+        "status": "success_with_warning",
+        "overloaded_count": 8,
+        "max_pressure_ratio": 9.6154,
+        "top_zone": "PZ004",
+        "thresholds": {
+          "overloaded": ">=1.0",
+          "tight": "0.8-1.0",
+          "balanced": "0.4-0.8",
+          "spare": "<0.4"
+        },
+        "warnings": [
+          "Pressure values are scenario proxies, not observed parking counts."
+        ]
+      },
+      "errors": [],
+      "warnings": [
+        "Pressure values are scenario proxies, not observed parking counts."
+      ]
+    }
+  ],
+  "comparison": {
+    "baseline_method": "M1",
+    "allocation_method": "M2",
+    "hotspot_method": "M3",
+    "confirmed_capacity": 3009,
+    "draft_capacity_including_pending": 4325,
+    "warnings": [
+      "Confirmed capacity and draft capacity must be reported separately."
+    ]
+  },
+  "data_inputs": [
+    "workspace/data/data_clean/parking_zones.csv",
+    "workspace/data/data_clean/building_demand.csv"
+  ],
+  "environment": {
+    "python_version": "3.13.11",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "executable": "C:\\Users\\wyc\\miniconda\\python.exe",
+    "key_dependencies": [
+      "pandas",
+      "numpy",
+      "matplotlib"
+    ]
+  },
+  "data_warnings": [
+    "Road length and width are map-scale assumptions; keep geometry sensitivity.",
+    "Parking zones include confirmed, pending_confirm, and no_parking records.",
+    "Candidate shuttle stops are pending confirmation.",
+    "Shuttle fleet size is invalid unless shuttle boarding demand is calibrated.",
+    "cost_per_km is missing; use relative vehicle-km cost only."
+  ],
+  "source_documents": [
+    "planning/model_assumptions.md",
+    "planning/symbol_table.md",
+    "workspace/data/data_clean/data_quality_audit.md"
+  ]
+}

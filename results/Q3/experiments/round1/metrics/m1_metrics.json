@@ -1,0 +1,16 @@
+{
+  "status": "success_with_warning",
+  "selected_stop_count": 5,
+  "coverage_ratio": 0.5402,
+  "selected_stop_ids": [
+    "ST01",
+    "ST09",
+    "ST10",
+    "ST07",
+    "ST08"
+  ],
+  "route_cost_m_proxy": 4748.0,
+  "warnings": [
+    "All candidate stops are pending confirmation; selected stops are preliminary."
+  ]
+}

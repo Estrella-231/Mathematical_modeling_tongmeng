@@ -1,0 +1,2 @@
+﻿scenario,reachable_od,total_od,avg_path_cost_m_proxy,max_path_cost_m_proxy,max_saturation_proxy,status
+baseline_current_network,144,144,779.807,2002.6,9.0545,baseline_only

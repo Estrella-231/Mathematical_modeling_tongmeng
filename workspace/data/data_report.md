@@ -1,10 +1,10 @@
 # 数据审计报告 / Data Audit Report
 
-> 生成时间 / Generated: 2026-05-24 22:56:49 +08:00  
+> 生成时间 / Generated: 2026-05-25 14:00:06 +08:00  
 > 使用技能 / Skill: `data-auditor-cleaner`  
-> 当前状态 / Status: **阻塞 / BLOCKED**  
-> 中文说明：目前已经完成“数据来源审计”和“数据标注模板”创建，但还不能生成清洗后的建模数据，因为停车区、消防通道、道路边表、候选站点等空间数据尚未人工标注或确认。  
-> English: Source audit and annotation templates are ready, but cleaned modeling data cannot be produced until manual spatial annotations are supplied.
+> 当前状态 / Status: **可用于 PoC 但不可最终定稿 / READY FOR POC WITH WARNINGS**  
+> 中文说明：当前模板已通过结构审计，并已生成 `workspace/data/data_clean/` 下的 PoC 草案数据。它们可以用于候选方法的可行性脚本，但停车区、消防通道、站点可停靠性、道路宽度等仍需确认，不能直接作为最终论文实测数据。  
+> English: The templates passed structural audit and PoC-ready draft data has been generated under `workspace/data/data_clean/`. These files can support candidate-method PoC scripts, but parking areas, fire-lane status, stop feasibility, and road widths still need confirmation before final paper claims.
 
 ## 1. 核心回答：数据从哪里来？ / Key Answer: Where Would The Data Come From?
 
@@ -24,33 +24,43 @@ English: The current workspace does **not** contain confirmed parking-zone, fire
 | 接驳车候选站点 / Shuttle candidate stops | 未提供 / Not provided | 不可用 / No | 中文：需要在地图上标出，并判断是否能安全停靠。 English: Must be marked on the map and checked for feasible stopping. |
 | 道路宽度和精确长度 / Road width and exact length | 未提供表格 / Not provided as table | 不可用 / No | 中文：只有确定比例尺或测量规则后，才能从地图估算。 English: Can be estimated from the map only if a scale or measurement rule is defined. |
 | OD 需求流量 / OD demand flows | 未实测 / Not measured | 不可用 / No | 中文：只能根据建筑功能、人数、时段做情景估计，并标注为“假设值”。 English: Must be scenario-estimated from building function and population; should be labeled as assumed. |
+| 上课作息时间 / Class schedule | `workspace/data/data_raw/class_schedule_from_user_image.csv` | 可以 / Yes | 中文：由用户提供图片人工转录，可用于下课流量释放窗口和接驳车调度时段。 English: Manually transcribed from the user-provided image; usable for class-transition flow windows and shuttle timetable periods. |
+| 全校人数汇总 / Overall population summary | `workspace/data/data_raw/student_population_overall_from_dashboard.csv` | 可以 / Yes | 中文：从本地学生数据平台截图可清晰读取，可用于总需求规模约束。 English: Clearly readable from the local dashboard screenshot; usable as total demand-scale constraints. |
+| 各学院本硕博人数 / College-level undergraduate-master-doctor counts | `workspace/data/data_raw/college_population_by_college_from_user_image_template.csv` | 暂不可直接建模 / Not yet model-ready | 中文：用户图片已登记，但柱状图没有精确数值标签，需要导出表格、悬浮值或高清带标签截图。 English: Source registered, but exact bar values are not visible; needs export, hover values, or a labeled high-resolution chart. |
 
 ## 2. 原始文件清单 / Raw File Inventory
 
-中文：原始文件没有被修改。现有附件目前位于工作区根目录或 `workspace/papers/`；后续新增原始数据应放入 `workspace/data/data_raw/`。
+中文：原始文件没有被修改。`浙师大地图.png` 已复制一份到 `workspace/data/data_raw/`，根目录原图仍保留；后续新增原始数据也应放入 `workspace/data/data_raw/`。
 
-English: Raw sources remain unchanged. Existing attachments are currently in the workspace root or `workspace/papers/`; future raw data files should be placed under `workspace/data/data_raw/`.
+English: Raw sources remain unchanged. `浙师大地图.png` has been copied into `workspace/data/data_raw/` while the original root copy remains preserved; future raw data files should also be placed under `workspace/data/data_raw/`.
 
 | 来源 / Source | 格式 / Format | 大小或尺寸 / Size or dimensions | 状态 / Status | 建模用途 / Modeling use |
 |---|---|---|---|---|
 | `A题-浙师大校园“微交通”系统的综合治理与优化设计.doc` | Word `.doc` | 17,408 bytes | 已解析 / Parsed earlier | 中文：题目文本和任务约束。 English: Problem statement and task constraints. |
 | `workspace/extracted/problem_statement.txt` | Text | available | 可读 / Readable | 中文：提取后的题目文本。 English: Extracted problem text. |
-| `浙师大地图.png` | PNG | 3031 x 1704, 2,572,652 bytes | 可读 / Readable | 中文：人工标注道路、建筑、区域的底图。 English: Base map for manual road/building/zone annotation. |
+| `workspace/data/data_raw/浙师大地图.png` | PNG | 3031 x 1704, 2,572,652 bytes | 可读；由根目录原图复制 / Readable; copied from root original | 中文：人工标注道路、建筑、区域的底图。 English: Base map for manual road/building/zone annotation. |
 | `浙师大人数.png` | PNG | 2545 x 1392, 294,598 bytes | 可读 / Readable | 中文：确认数值后可作人口或需求代理。 English: Population or demand proxy after value confirmation. |
+| `workspace/data/data_raw/浙师大人数.png` | PNG | 2545 x 1392, 294,598 bytes | 可读；由根目录原图复制 / Readable; copied from root original | 中文：学生数据平台截图，包含全校人数汇总和学院人数图来源背景。 English: Student data platform screenshot with overall totals and context for college-level population chart. |
+| `workspace/data/data_raw/student_population_overall_from_dashboard.csv` | CSV | 14 rows, 8 columns | 可读；人工转录 / Readable; manually transcribed | 中文：全校学生与教职工汇总人数。 English: Overall student and staff population metrics. |
+| `workspace/data/data_raw/college_population_by_college_from_user_image_template.csv` | CSV | template | 待填写 / Pending exact values | 中文：各学院本硕博人数模板，等待精确数值。 English: Template for exact college-level undergraduate/master/doctor counts. |
 | `workspace/papers/*.pdf` | PDF | 16 files | 可用于文献分析 / Readable enough for literature analysis | 中文：方法参考，不是校园实测数据。 English: Method references, not direct campus data. |
 | `workspace/papers/STD_*.md` | Markdown | 2 files | 可读 / Readable | 中文：标准约束摘要。 English: Standard-constraint summaries. |
+| `workspace/data/data_raw/class_schedule_from_user_image.csv` | CSV | 13 rows, 10 columns | 可读；人工转录 / Readable; manually transcribed | 中文：上课作息时间表，可用于高峰时段与调度情景。 English: Class schedule, usable for peak-period and timetable scenarios. |
 
 ## 3. 方法所需数据覆盖情况 / Method Data Coverage
 
 | 所需表格 / Required table | 服务问题 / Needed by | 当前状态 / Current status | 为什么重要 / Why it matters | 下一步 / Next action |
 |---|---|---|---|---|
-| `network_nodes.csv` | Q1, Q3 | 缺失 / Missing | 中文：定义建筑、交叉口、校门、站点、需求点。 English: Defines buildings, intersections, gates, stops, and demand nodes. | 从地图标注 / Annotate from map. |
-| `road_edges.csv` | Q1, Q3 | 缺失 / Missing | 中文：用于路线、容量、饱和度、接驳车周期计算。 English: Needed for routing, capacity, saturation, and shuttle cycle time. | 标注道路并估计长度/宽度 / Annotate roads and estimate length/width. |
-| `od_demand_scenarios.csv` | Q1, Q3 | 缺失 / Missing | 中文：用于交通流分配和接驳车需求。 English: Needed for flow assignment and shuttle demand. | 根据人数代理和高峰假设构建 / Build from population proxy and peak assumptions. |
-| `parking_zones.csv` | Q2 | 缺失 / Missing | 中文：用于计算非机动车/电动车承载力。 English: Needed for carrying-capacity calculation. | 需要你或人工标注 / User/manual annotation required. |
-| `building_demand.csv` | Q2, Q3 | 缺失 / Missing | 中文：用于分配停车需求和接驳需求。 English: Needed to distribute parking and shuttle demand. | 提取/确认建筑列表与人数代理 / Extract or confirm building list and population proxies. |
-| `candidate_stops.csv` | Q3 | 缺失 / Missing | 中文：用于站点选择和覆盖率计算。 English: Needed for station selection and coverage. | 需要你或人工标注 / User/manual annotation required. |
-| `shuttle_params.csv` | Q3 | 缺失 / Missing | 中文：用于车辆数和发车间隔计算。 English: Needed for fleet and timetable calculation. | 可在确认后采用题面示例参数 / Can use problem examples after confirmation. |
+| `network_nodes.csv` | Q1, Q3 | 模板已有 48 行 / Template has 48 rows | 中文：定义建筑、交叉口、校门、站点、需求点。 English: Defines buildings, intersections, gates, stops, and demand nodes. | 需要复核后进入清洗数据 / Review before promotion to cleaned data. |
+| `road_edges.csv` | Q1, Q3 | 已生成清洗草案 / Clean draft generated | 中文：用于路线、容量、饱和度、接驳车周期计算。 English: Needed for routing, capacity, saturation, and shuttle cycle time. | `workspace/data/data_clean/road_edges.csv`; 长度/宽度需敏感性分析。 |
+| `od_demand_scenarios.csv` | Q1, Q3 | 模板已有 144 行情景假设 / Template has 144 scenario-assumption rows | 中文：用于交通流分配和接驳车需求。 English: Needed for flow assignment and shuttle demand. | 需要复核并做敏感性分析 / Review and sensitivity-test. |
+| `parking_zones.csv` | Q2 | 已生成清洗草案 / Clean draft generated | 中文：用于计算非机动车/电动车承载力。 English: Needed for carrying-capacity calculation. | `workspace/data/data_clean/parking_zones.csv`; 仍有 pending/low-confidence 记录。 |
+| `building_demand.csv` | Q2, Q3 | 模板已有 48 行需求代理 / Template has 48 demand-proxy rows | 中文：用于分配停车需求和接驳需求。 English: Needed to distribute parking and shuttle demand. | 需要复核；不是实测人数 / Review; not observed counts. |
+| `candidate_stops.csv` | Q3 | 已生成清洗草案 / Clean draft generated | 中文：用于站点选择和覆盖率计算。 English: Needed for station selection and coverage. | `workspace/data/data_clean/candidate_stops.csv`; 全部 feasibility 仍待确认。 |
+| `shuttle_params.csv` | Q3 | 已填 8 行预设参数 / 8 preliminary parameter rows filled | 中文：用于车辆数和发车间隔计算。 English: Needed for fleet and timetable calculation. | 需要复核；成本仍缺失 / Review needed; cost still missing. |
+| `class_schedule_from_user_image.csv` | Q1, Q3 | 已提供 / Provided | 中文：用于识别下课/上课转换时段和接驳调度窗口。 English: Used to identify class-transition periods and shuttle dispatch windows. | 可进入清洗数据 / Can be promoted into cleaned data after validation. |
+| `student_population_overall_from_dashboard.csv` | Q1, Q2, Q3 | 已提供 / Provided | 中文：可用于全校总需求规模校准。 English: Can calibrate overall demand scale. | 可进入清洗数据 / Can be promoted into cleaned data after validation. |
+| `college_population_by_college_from_user_image_template.csv` | Q1, Q2, Q3 | 缺精确值 / Missing exact values | 中文：学院级需求权重需要精确本硕博人数。 English: College-level demand weights need exact undergraduate/master/doctor counts. | 需要导出数据或精确转录 / Needs data export or exact transcription. |
 
 ## 4. 字段审计与来源规则 / Field Audit And Source Rules
 
@@ -78,6 +88,9 @@ English: Raw sources remain unchanged. Existing attachments are currently in the
 | `population_proxy`, `peak_period_weight` | Q1/Q2/Q3 | 中文：来自 `浙师大人数.png` 加建模假设；截图数值需确认。 English: From population screenshot plus assumptions; screenshot values need confirmation. | 缺失 / Missing |
 | `demand_low`, `demand_mid`, `demand_high` | Q1/Q3 | 中文：情景假设值，必须标注为“假设”，不能说成实测。 English: Derived scenario values; must be labeled as assumed, not observed. | 缺失 / Missing |
 | `vehicle_capacity`, `speed_kmh`, `dwell_time_min`, `max_wait_min`, `cost_per_km` | Q3 | 中文：题面示例 + 合理假设；最好由你确认。 English: Problem examples plus reasonable assumptions; user confirmation preferred. | 缺失 / Missing |
+| `period_id`, `start_time`, `end_time`, `day_part_cn` | Q1/Q3 | 中文：来自用户提供的作息时间表图片，已人工转录。 English: From user-provided class schedule image, manually transcribed. | 已提供 / Provided |
+| `metric_cn`, `value` | Q1/Q2/Q3 | 中文：来自本地 `浙师大人数.png` 截图，已人工转录全校汇总。 English: From local population screenshot, overall totals manually transcribed. | 已提供 / Provided |
+| `college_name_cn`, `undergraduate_count`, `master_count`, `doctor_count` | Q1/Q2/Q3 | 中文：来自用户提供学院人数柱状图，但精确数值不可见。 English: From user-provided college population chart, but exact values are not visible. | 缺精确值 / Missing exact values |
 
 ## 5. 已生成模板 / Templates Generated
 
@@ -91,10 +104,17 @@ English: These files are **templates**, not cleaned data.
 | `workspace/data/data_templates/road_edges_template.csv` | 中文：Q1/Q3 路由所需道路边表。 English: Manual road-edge table for Q1/Q3 routing. |
 | `workspace/data/data_templates/od_demand_scenarios_template.csv` | 中文：Q1/Q3 情景需求表。 English: Scenario demand table for Q1/Q3. |
 | `workspace/data/data_templates/parking_zones_template.csv` | 中文：Q2 停车区人工标注表。 English: User/manual parking-zone annotation for Q2. |
+| `workspace/data/data_templates/parking_zones_fill_guide.md` | 中文：停车区表填写说明。 English: Fill guide for the parking-zone table. |
 | `workspace/data/data_templates/building_demand_template.csv` | 中文：Q2/Q3 建筑需求代理表。 English: Building demand proxy table for Q2/Q3. |
 | `workspace/data/data_templates/candidate_stops_template.csv` | 中文：Q3 接驳车候选站点表。 English: Candidate shuttle-stop table for Q3. |
+| `workspace/data/data_templates/candidate_stops_fill_guide.md` | 中文：候选站点表填写说明。 English: Fill guide for the candidate stop table. |
 | `workspace/data/data_templates/shuttle_params_template.csv` | 中文：Q3 接驳车运营参数表。 English: Shuttle operating parameter table for Q3. |
 | `workspace/data/data_templates/source_manifest.csv` | 中文：来源状态清单。 English: Source-status manifest. |
+| `workspace/data/data_templates/template_fill_status.md` | 中文：当前模板填写状态与优先补全顺序。 English: Current template fill status and priority order. |
+| `workspace/data/data_clean/data_quality_audit.md` | 中文：本轮重新审计后的数据质量报告。 English: Data quality report from this rerun. |
+| `workspace/data/data_raw/class_schedule_from_user_image.csv` | 中文：用户图片转录的作息时间原始表格。 English: Raw transcription of the user-provided class schedule image. |
+| `workspace/data/data_raw/student_population_overall_from_dashboard.csv` | 中文：本地学生数据平台截图转录的全校汇总人数。 English: Overall population metrics transcribed from the local student dashboard screenshot. |
+| `workspace/data/data_raw/college_population_by_college_from_user_image_template.csv` | 中文：各学院本硕博人数精确录入模板。 English: Exact-entry template for college-level undergraduate/master/doctor counts. |
 
 ## 6. 清洗动作 / Cleaning Actions
 
@@ -118,7 +138,11 @@ English: No numeric cleaning, deletion, imputation, or standardization was perfo
 | 道路长度和宽度未表格化 / Road lengths and widths are not tabulated | 高 / High | Q1/Q3 | 中文：需要依据比例尺从地图提取，或采用有记录的估计。 English: Extract from map with scale or use documented estimates. |
 | OD 需求未实测 / OD demand is not measured | 高 / High | Q1/Q3 | 中文：只能使用情景假设和敏感性分析，不能称为观测流量。 English: Use scenario assumptions and sensitivity tests; do not call them observed flows. |
 | 人数截图尚未转录 / Population screenshot values not yet transcribed | 中 / Medium | Q1/Q2/Q3 | 中文：需要从 `浙师大人数.png` 人工读取并确认。 English: Manually read and confirm values from the screenshot. |
-| 站点可停靠性未知 / Shuttle stop feasibility not known | 高 / High | Q3 | 中文：需要标注是否能停靠、干扰等级、覆盖建筑。 English: User/manual annotation for feasibility, interference level, and covered buildings. |
+| 作息时间由图片人工转录 / Class schedule manually transcribed from image | 低 / Low | Q1/Q3 | 中文：建议后续复核一遍节次时间，尤其是第9节和晚间节次。 English: Review the period times later, especially period 9 and evening periods. |
+| 学院级柱状图无精确数字标签 / College-level chart has no exact numeric labels | 中 / Medium | Q1/Q2/Q3 | 中文：不能用柱高估读作为真实人数；需要平台导出或悬浮数值。 English: Do not use bar-height estimates as true counts; platform export or hover values are needed. |
+| 路段边表仍为空 / Road-edge table is still empty | 高 / High | Q1/Q3 | 中文：没有道路边表，路网分流和接驳车路径 PoC 仍不能运行。 English: Without road edges, Q1/Q3 routing PoCs still cannot run. |
+| 停车区草案置信度低 / Parking-zone draft has low confidence | 高 / High | Q2 | 中文：已有粗估草案，但面积、扣除面积和消防通道状态不能作为实测数据。 English: Draft estimates exist, but area, excluded area, and fire-lane status are not observed data. |
+| 站点可停靠性未知 / Shuttle stop feasibility not known | 中-高 / Medium-high | Q3 | 中文：已有候选站点草案，但需要标注是否能停靠、干扰等级、覆盖建筑是否准确。 English: Draft candidate stops exist, but feasibility, interference level, and covered buildings must be confirmed. |
 
 ## 8. 最少需要你标注什么？ / Minimum User Annotation Needed
 
@@ -131,7 +155,7 @@ English: To unblock PoC scripts, provide or mark the following at minimum.
 | 关键建筑/节点 / Key buildings or nodes | 25号楼、16号楼、餐厅、宿舍组团、校门、主要交叉口 / Building 25, Building 16, canteens, dorm clusters, gates, major intersections | `network_nodes_template.csv` |
 | 核心道路边 / Core road edges | 连接上述节点的主路，近似长度、宽度、方向 / Main roads linking the above nodes, approximate length, width, direction | `road_edges_template.csv` |
 | 停车区 / Parking zones | 区域名称、近似面积、扣除面积、是否避开消防通道 / Area name, approximate area, excluded area, fire-lane status | `parking_zones_template.csv` |
-| 候选接驳站点 / Candidate shuttle stops | 站点名称、附近节点、能否停靠、干扰等级 / Stop name, nearby node, feasible yes/no, interference level | `candidate_stops_template.csv` |
+| 候选接驳站点 / Candidate shuttle stops | 已有草案；需确认能否停靠、干扰等级、覆盖建筑 / Draft exists; confirm feasible yes/no, interference level, covered buildings | `candidate_stops_template.csv` |
 | 需求假设 / Demand assumptions | 主要 OD 对在高峰期的低/中/高需求 / Peak-period low/mid/high demand between main OD pairs | `od_demand_scenarios_template.csv` |
 
 ## 9. 数据就绪判断 / Readiness Judgment
@@ -143,8 +167,8 @@ English: The data is not ready for formal PoC or modeling. The issue is not meth
 ```json
 {
   "data_audit_summary": {
-    "overall_readiness": "blocked",
-    "overall_readiness_cn": "阻塞",
+    "overall_readiness": "ready_for_poc_with_warnings",
+    "overall_readiness_cn": "可用于 PoC，但有警告",
     "reason": "The workspace contains problem text, map image, population image, papers, and standards, but does not contain confirmed spatial tables for parking zones, fire lanes, road edges, candidate stops, or OD demand.",
     "reason_cn": "工作区已有题目文本、地图图片、人数截图、论文和标准摘要，但没有已确认的停车区、消防通道、路段边表、候选站点或 OD 需求表。",
     "raw_files_preserved": true,
@@ -188,9 +212,8 @@ English: The data is not ready for formal PoC or modeling. The issue is not meth
       "risk_cn": "没有 OD 需求，无法计算交通分配、停车压力或接驳车投放量。"
     }
   ],
-  "recommended_next_action": "Complete manual annotation templates, then rerun data-auditor-cleaner to create cleaned data and PoC-ready slices.",
-  "recommended_next_action_cn": "先补全人工标注模板，然后重新运行 data-auditor-cleaner，生成清洗数据和 PoC 可用数据切片。",
-  "recommended_next_skill": "data-auditor-cleaner"
+  "recommended_next_action": "Use data_clean for method PoC scripts, while keeping Q2/Q3 final outputs blocked until parking-zone and stop feasibility fields are confirmed.",
+  "recommended_next_action_cn": "用 data_clean 运行方法 PoC；但 Q2/Q3 的最终结果仍需等停车区和站点可行性确认后才能锁定。",
+  "recommended_next_skill": "method-selector"
 }
 ```
-

@@ -1,8 +1,8 @@
 # Q1 Method Candidate Pool
 
 > Generated: 2026-05-24 22:39:11 +08:00  
-> Status: DRAFT CANDIDATE POOL - PoC validation blocked because cleaned road-network and demand data do not yet exist.  
-> Gate note: This file supports `data-auditor-cleaner`, but it does not pass Gate G2 until every candidate has a runnable PoC and feasibility number.
+> Status: POC VALIDATED WITH DATA WARNINGS - all Q1 candidate PoCs ran on `workspace/data/data_clean/`.  
+> Gate note: Q1 has runnable PoCs and feasibility numbers, but road lengths/widths remain map-based assumptions.
 
 ## 1. Subquestion Summary
 
@@ -15,7 +15,7 @@
 
 ## 2. Candidate Method Pool
 
-### Candidate M1: Link-Cost Graph Assignment + Before-After Scenario Simulation [DRAFT-CHOSEN-PENDING-POC]
+### Candidate M1: Link-Cost Graph Assignment + Before-After Scenario Simulation [CHOSEN]
 
 - **Math idea**: Abstract the campus as a directed graph. Each edge has length, width, mode permission, capacity proxy, and peak demand; OD flows are assigned to shortest generalized-cost routes before and after interventions. Compare average OD travel time, maximum saturation, and main-road load reduction across scenarios.
 - **Why it fits this subquestion**: It directly produces route-level diversion plans for specified OD pairs and remains explainable under limited data.
@@ -35,11 +35,11 @@
 - **Data requirements**: node table, edge table, edge length/width, allowed direction, OD demand by peak period, intervention scenarios.
 - **Literature support**: Q1-4 campus congestion model; Q1-1 delay trade-off; STD-1 slow-traffic constraints.
 - **Estimated implementation time**: 4-6 hours after data audit.
-- **PoC script**: `methods/Q1/poc/m1_graph_assignment_poc.py` - pending cleaned data.
-- **Feasibility number**: BLOCKED - no cleaned road-network table or OD demand slice exists yet.
-- **PoC verdict**: NOT RUN - requires `data-auditor-cleaner`.
+- **PoC script**: `methods/Q1/poc/m1_graph_assignment_poc.py` - 21 lines; runs on `road_edges.csv` and `od_demand_scenarios.csv`.
+- **Feasibility number**: `reachable=144/144, avg_path_m=693.1, max_path_m=1820.0`.
+- **PoC verdict**: PASS - graph is connected for all draft OD scenarios; proceed to full implementation with road-geometry sensitivity checks.
 
-### Candidate M2: Mixed-Flow Conflict Score on Bottleneck Links [DRAFT-BACKUP-PENDING-POC]
+### Candidate M2: Mixed-Flow Conflict Score on Bottleneck Links [BACKUP]
 
 - **Math idea**: Compute a conflict score for each road segment using pedestrian flow, e-bike flow, available width, speed, and separation status. Interventions are evaluated by the reduction in aggregate conflict score and by whether bottleneck segments move below a safety threshold.
 - **Why it fits this subquestion**: The problem emphasizes human-vehicle mixing and safety, not only travel distance.
@@ -59,11 +59,11 @@
 - **Data requirements**: link width, mode mix, pedestrian/e-bike flow estimates, separation/intervention flag, speed assumptions.
 - **Literature support**: Q1-2 mixed-flow CA/TTC logic; Q1-1 pedestrian-vehicle delay trade-off.
 - **Estimated implementation time**: 3-4 hours after data audit.
-- **PoC script**: `methods/Q1/poc/m2_conflict_score_poc.py` - pending cleaned data.
-- **Feasibility number**: BLOCKED - no per-link flow/width table exists yet.
-- **PoC verdict**: NOT RUN - requires `data-auditor-cleaner`.
+- **PoC script**: `methods/Q1/poc/m2_conflict_score_poc.py` - 11 lines; runs on `road_edges.csv`.
+- **Feasibility number**: `edges=61, total_conflict=4884.4, top_edge=E053, top_score=210.0`.
+- **PoC verdict**: PASS - conflict scoring is computationally feasible; use as safety/bottleneck validation layer.
 
-### Candidate M3: Multi-Objective Traffic Organization Optimization [DRAFT-BACKUP-PENDING-POC]
+### Candidate M3: Multi-Objective Traffic Organization Optimization [BACKUP]
 
 - **Math idea**: Treat one-way direction, time-window restriction, and separation decisions as binary or discrete variables. Minimize a weighted objective combining travel time, conflict score, and maximum saturation under route feasibility and safety constraints.
 - **Why it fits this subquestion**: It turns governance measures into explicit decisions and can compare several intervention packages systematically.
@@ -83,9 +83,9 @@
 - **Data requirements**: M1 and M2 data plus candidate management measures and feasible direction/time restrictions.
 - **Literature support**: Q1-1 mixed delay objective; Q1-4 before-after management simulation.
 - **Estimated implementation time**: 8-12 hours after data audit.
-- **PoC script**: `methods/Q1/poc/m3_multiobjective_org_poc.py` - pending cleaned data.
-- **Feasibility number**: BLOCKED - no candidate intervention matrix exists yet.
-- **PoC verdict**: NOT RUN - requires `data-auditor-cleaner`.
+- **PoC script**: `methods/Q1/poc/m3_multiobjective_org_poc.py` - 13 lines; runs on `road_edges.csv`.
+- **Feasibility number**: `changed_edges=9, objective_gain_pct=2.37, base=976.2, scenario=953.1`.
+- **PoC verdict**: PASS - simple intervention objective can be evaluated; keep as backup until interventions are explicitly confirmed.
 
 ## 3. Rejected Methods
 
@@ -127,4 +127,3 @@
   - Edge list with length, width, direction, passability, and mode permission.
   - OD demand scenarios for 25号楼/16号楼 to canteen/dormitory and other major zones.
   - Candidate intervention list: one-way, time-window restriction, separation, traffic calming.
-

@@ -1,0 +1,245 @@
+{
+  "subquestion": "Q3",
+  "frozen_at": "2026-05-25T15:55:00+08:00",
+  "frozen_by_skill": "solution-package-builder",
+  "source_method": "M1 set-cover stop loop with M2 timetable/fleet guard",
+  "code_source_files": [
+    {
+      "path": "code/Q3/q3_m1_stop_loop.py",
+      "mtime": "2026-05-25T14:39:29+08:00"
+    },
+    {
+      "path": "code/Q3/q3_m2_timetable_fleet.py",
+      "mtime": "2026-05-25T14:39:29+08:00"
+    },
+    {
+      "path": "code/Q3/q3_m3_hub_spoke.py",
+      "mtime": "2026-05-25T14:39:29+08:00"
+    }
+  ],
+  "claims": [
+    {
+      "id": "q3_selected_stop_count",
+      "label": "Selected stop count",
+      "value": 5,
+      "unit": "stops",
+      "precision_for_paper": 0,
+      "source_file": "results/Q3/experiments/round1/run_summary.json",
+      "source_locator": "methods[M1].metrics_summary.selected_stop_count",
+      "verified_against": "results/Q3/reports/q3_final_result_analysis.md:section 2"
+    },
+    {
+      "id": "q3_coverage_ratio",
+      "label": "Selected-stop coverage ratio",
+      "value": 0.5402,
+      "unit": "ratio",
+      "precision_for_paper": 4,
+      "source_file": "results/Q3/experiments/round1/run_summary.json",
+      "source_locator": "methods[M1].metrics_summary.coverage_ratio",
+      "verified_against": "results/Q3/reports/q3_final_result_analysis.md:section 2"
+    },
+    {
+      "id": "q3_selected_stop_ids",
+      "label": "Selected stop IDs",
+      "value": [
+        "ST01",
+        "ST09",
+        "ST10",
+        "ST07",
+        "ST08"
+      ],
+      "unit": "stop ids",
+      "source_file": "results/Q3/experiments/round1/run_summary.json",
+      "source_locator": "methods[M1].metrics_summary.selected_stop_ids",
+      "verified_against": "results/Q3/reports/q3_final_result_analysis.md:section 2"
+    },
+    {
+      "id": "q3_route_cost_proxy",
+      "label": "Route cost proxy",
+      "value": 4748.0,
+      "unit": "m",
+      "precision_for_paper": 1,
+      "source_file": "results/Q3/experiments/round1/run_summary.json",
+      "source_locator": "methods[M1].metrics_summary.route_cost_m_proxy",
+      "verified_against": "results/Q3/reports/q3_final_result_analysis.md:section 2"
+    },
+    {
+      "id": "q3_route_km",
+      "label": "Route length for timetable",
+      "value": 4.748,
+      "unit": "km",
+      "precision_for_paper": 3,
+      "source_file": "results/Q3/experiments/round1/run_summary.json",
+      "source_locator": "methods[M2].metrics_summary.route_km",
+      "verified_against": "results/Q3/reports/q3_final_result_analysis.md:section 2"
+    },
+    {
+      "id": "q3_cycle_min",
+      "label": "Cycle time",
+      "value": 19.244,
+      "unit": "min",
+      "precision_for_paper": 3,
+      "source_file": "results/Q3/experiments/round1/run_summary.json",
+      "source_locator": "methods[M2].metrics_summary.cycle_min",
+      "verified_against": "results/Q3/reports/q3_final_result_analysis.md:section 2"
+    },
+    {
+      "id": "q3_raw_peak_od_pressure",
+      "label": "Raw peak OD pressure",
+      "value": 9150.0,
+      "unit": "persons/hour proxy",
+      "precision_for_paper": 1,
+      "source_file": "results/Q3/experiments/round1/run_summary.json",
+      "source_locator": "methods[M2].metrics_summary.raw_peak_od_pressure_h",
+      "verified_against": "results/Q3/reports/q3_final_result_analysis.md:section 2"
+    },
+    {
+      "id": "q3_fleet_estimate_status",
+      "label": "Fleet estimate status",
+      "value": "INVALID_UNCALIBRATED_DEMAND",
+      "unit": "status",
+      "source_file": "results/Q3/experiments/round1/run_summary.json",
+      "source_locator": "methods[M2].metrics_summary.fleet_estimate_status",
+      "verified_against": "results/Q3/reports/q3_final_result_analysis.md:section 2"
+    },
+    {
+      "id": "q3_hub_stop_id",
+      "label": "Backup hub stop",
+      "value": "ST01",
+      "unit": "stop id",
+      "source_file": "results/Q3/experiments/round1/run_summary.json",
+      "source_locator": "methods[M3].metrics_summary.hub_stop_id",
+      "verified_against": "results/Q3/reports/q3_final_result_analysis.md:section 2"
+    },
+    {
+      "id": "q3_reachable_stops_hub",
+      "label": "Reachable stops from hub",
+      "value": 14,
+      "unit": "stops",
+      "precision_for_paper": 0,
+      "source_file": "results/Q3/experiments/round1/run_summary.json",
+      "source_locator": "methods[M3].metrics_summary.reachable_stops",
+      "verified_against": "results/Q3/reports/q3_final_result_analysis.md:section 2"
+    },
+    {
+      "id": "q3_total_stops_hub",
+      "label": "Total candidate stops in hub screening",
+      "value": 14,
+      "unit": "stops",
+      "precision_for_paper": 0,
+      "source_file": "results/Q3/experiments/round1/run_summary.json",
+      "source_locator": "methods[M3].metrics_summary.total_stops",
+      "verified_against": "results/Q3/reports/q3_final_result_analysis.md:section 2"
+    },
+    {
+      "id": "q3_avg_hub_distance",
+      "label": "Average hub distance",
+      "value": 839.707,
+      "unit": "m",
+      "precision_for_paper": 3,
+      "source_file": "results/Q3/experiments/round1/run_summary.json",
+      "source_locator": "methods[M3].metrics_summary.avg_hub_distance_m",
+      "verified_against": "results/Q3/reports/q3_final_result_analysis.md:section 2"
+    },
+    {
+      "id": "q3_stop_count_sensitivity_min_coverage",
+      "label": "Minimum coverage in stop-count sensitivity",
+      "value": 0.3739,
+      "unit": "ratio",
+      "precision_for_paper": 4,
+      "source_file": "robustness/Q3/q3_stop_count_sensitivity.csv",
+      "source_locator": "row max_stops=3, column=coverage_ratio",
+      "verified_against": "results/Q3/reports/q3_final_result_analysis.md:section 2"
+    },
+    {
+      "id": "q3_stop_count_sensitivity_max_coverage",
+      "label": "Maximum coverage in stop-count sensitivity",
+      "value": 0.6821,
+      "unit": "ratio",
+      "precision_for_paper": 4,
+      "source_file": "robustness/Q3/q3_stop_count_sensitivity.csv",
+      "source_locator": "row max_stops=7, column=coverage_ratio",
+      "verified_against": "results/Q3/reports/q3_final_result_analysis.md:section 2"
+    },
+    {
+      "id": "q3_hyp_capture_002_buses",
+      "label": "Hypothetical buses at 2 percent capture",
+      "value": 5,
+      "unit": "buses",
+      "precision_for_paper": 0,
+      "source_file": "robustness/Q3/q3_hypothetical_capture_sensitivity.csv",
+      "source_locator": "row capture_rate=0.02, column=required_buses",
+      "verified_against": "results/Q3/reports/q3_final_result_analysis.md:section 2"
+    },
+    {
+      "id": "q3_hyp_capture_005_buses",
+      "label": "Hypothetical buses at 5 percent capture",
+      "value": 13,
+      "unit": "buses",
+      "precision_for_paper": 0,
+      "source_file": "robustness/Q3/q3_hypothetical_capture_sensitivity.csv",
+      "source_locator": "row capture_rate=0.05, column=required_buses",
+      "verified_against": "results/Q3/reports/q3_final_result_analysis.md:section 2"
+    },
+    {
+      "id": "q3_hyp_capture_010_buses",
+      "label": "Hypothetical buses at 10 percent capture",
+      "value": 25,
+      "unit": "buses",
+      "precision_for_paper": 0,
+      "source_file": "robustness/Q3/q3_hypothetical_capture_sensitivity.csv",
+      "source_locator": "row capture_rate=0.1, column=required_buses",
+      "verified_against": "results/Q3/reports/q3_final_result_analysis.md:section 2"
+    },
+    {
+      "id": "q3_stop_count_min_tested",
+      "label": "Minimum max stops tested",
+      "value": 3,
+      "unit": "stops",
+      "precision_for_paper": 0,
+      "source_file": "robustness/Q3/q3_stop_count_sensitivity.csv",
+      "source_locator": "column=max_stops, min",
+      "verified_against": "results/Q3/reports/q3_final_result_analysis.md:section 2"
+    },
+    {
+      "id": "q3_stop_count_max_tested",
+      "label": "Maximum max stops tested",
+      "value": 7,
+      "unit": "stops",
+      "precision_for_paper": 0,
+      "source_file": "robustness/Q3/q3_stop_count_sensitivity.csv",
+      "source_locator": "column=max_stops, max",
+      "verified_against": "results/Q3/reports/q3_final_result_analysis.md:section 2"
+    },
+    {
+      "id": "q3_capture_rate_min_hypothetical",
+      "label": "Minimum hypothetical capture rate",
+      "value": 0.02,
+      "unit": "capture ratio",
+      "precision_for_paper": 2,
+      "source_file": "robustness/Q3/q3_hypothetical_capture_sensitivity.csv",
+      "source_locator": "column=capture_rate, min non-missing",
+      "verified_against": "results/Q3/reports/q3_final_result_analysis.md:section 2"
+    },
+    {
+      "id": "q3_capture_rate_mid_hypothetical",
+      "label": "Middle hypothetical capture rate",
+      "value": 0.05,
+      "unit": "capture ratio",
+      "precision_for_paper": 2,
+      "source_file": "robustness/Q3/q3_hypothetical_capture_sensitivity.csv",
+      "source_locator": "row capture_rate=0.05",
+      "verified_against": "results/Q3/reports/q3_final_result_analysis.md:section 2"
+    },
+    {
+      "id": "q3_capture_rate_max_hypothetical",
+      "label": "Maximum hypothetical capture rate",
+      "value": 0.1,
+      "unit": "capture ratio",
+      "precision_for_paper": 1,
+      "source_file": "robustness/Q3/q3_hypothetical_capture_sensitivity.csv",
+      "source_locator": "column=capture_rate, max",
+      "verified_against": "results/Q3/reports/q3_final_result_analysis.md:section 2"
+    }
+  ]
+}

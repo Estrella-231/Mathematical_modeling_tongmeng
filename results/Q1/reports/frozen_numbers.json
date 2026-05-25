@@ -1,0 +1,170 @@
+{
+  "subquestion": "Q1",
+  "frozen_at": "2026-05-25T15:55:00+08:00",
+  "frozen_by_skill": "solution-package-builder",
+  "source_method": "M1 link-cost graph assignment with M2 conflict validation",
+  "code_source_files": [
+    {
+      "path": "code/Q1/q1_m1_graph_assignment.py",
+      "mtime": "2026-05-25T14:36:17+08:00"
+    },
+    {
+      "path": "code/Q1/q1_m2_conflict_score.py",
+      "mtime": "2026-05-25T14:36:17+08:00"
+    },
+    {
+      "path": "code/Q1/q1_m3_traffic_org.py",
+      "mtime": "2026-05-25T14:36:17+08:00"
+    }
+  ],
+  "claims": [
+    {
+      "id": "q1_reachable_od",
+      "label": "Reachable OD scenarios",
+      "value": 144,
+      "unit": "OD scenarios",
+      "precision_for_paper": 0,
+      "source_file": "results/Q1/experiments/round1/run_summary.json",
+      "source_locator": "methods[M1].metrics_summary.reachable_od",
+      "verified_against": "results/Q1/reports/q1_final_result_analysis.md:section 2"
+    },
+    {
+      "id": "q1_total_od",
+      "label": "Total modeled OD scenarios",
+      "value": 144,
+      "unit": "OD scenarios",
+      "precision_for_paper": 0,
+      "source_file": "results/Q1/experiments/round1/run_summary.json",
+      "source_locator": "methods[M1].metrics_summary.total_od",
+      "verified_against": "results/Q1/reports/q1_final_result_analysis.md:section 2"
+    },
+    {
+      "id": "q1_avg_path_cost_proxy",
+      "label": "Average path cost proxy",
+      "value": 779.807,
+      "unit": "cost proxy",
+      "precision_for_paper": 3,
+      "source_file": "results/Q1/experiments/round1/run_summary.json",
+      "source_locator": "methods[M1].metrics_summary.avg_path_cost_m_proxy",
+      "verified_against": "results/Q1/reports/q1_final_result_analysis.md:section 2"
+    },
+    {
+      "id": "q1_max_path_cost_proxy",
+      "label": "Maximum path cost proxy",
+      "value": 2002.6,
+      "unit": "cost proxy",
+      "precision_for_paper": 1,
+      "source_file": "results/Q1/experiments/round1/run_summary.json",
+      "source_locator": "methods[M1].metrics_summary.max_path_cost_m_proxy",
+      "verified_against": "results/Q1/reports/q1_final_result_analysis.md:section 2"
+    },
+    {
+      "id": "q1_max_saturation_proxy",
+      "label": "Baseline maximum saturation proxy",
+      "value": 9.0545,
+      "unit": "ratio proxy",
+      "precision_for_paper": 4,
+      "source_file": "results/Q1/experiments/round1/run_summary.json",
+      "source_locator": "methods[M1].metrics_summary.max_saturation_proxy",
+      "verified_against": "results/Q1/reports/q1_final_result_analysis.md:section 2"
+    },
+    {
+      "id": "q1_top_saturation_edge",
+      "label": "Top saturation edge",
+      "value": "E024",
+      "unit": "edge id",
+      "source_file": "results/Q1/experiments/round1/run_summary.json",
+      "source_locator": "methods[M1].metrics_summary.top_saturation_edge",
+      "verified_against": "results/Q1/reports/q1_final_result_analysis.md:section 2"
+    },
+    {
+      "id": "q1_total_conflict_score",
+      "label": "Total conflict score",
+      "value": 3605.0856,
+      "unit": "score",
+      "precision_for_paper": 4,
+      "source_file": "results/Q1/experiments/round1/run_summary.json",
+      "source_locator": "methods[M2].metrics_summary.total_conflict_score",
+      "verified_against": "results/Q1/reports/q1_final_result_analysis.md:section 2"
+    },
+    {
+      "id": "q1_top_conflict_edge",
+      "label": "Top conflict edge",
+      "value": "E024",
+      "unit": "edge id",
+      "source_file": "results/Q1/experiments/round1/run_summary.json",
+      "source_locator": "methods[M2].metrics_summary.top_edge",
+      "verified_against": "results/Q1/reports/q1_final_result_analysis.md:section 2"
+    },
+    {
+      "id": "q1_top_conflict_score",
+      "label": "Top conflict score",
+      "value": 191.763,
+      "unit": "score",
+      "precision_for_paper": 3,
+      "source_file": "results/Q1/experiments/round1/run_summary.json",
+      "source_locator": "methods[M2].metrics_summary.top_score",
+      "verified_against": "results/Q1/reports/q1_final_result_analysis.md:section 2"
+    },
+    {
+      "id": "q1_top5_conflict_share",
+      "label": "Top-5 conflict share",
+      "value": 0.2222,
+      "unit": "ratio",
+      "precision_for_paper": 4,
+      "source_file": "results/Q1/experiments/round1/run_summary.json",
+      "source_locator": "methods[M2].metrics_summary.top5_share",
+      "verified_against": "results/Q1/reports/q1_final_result_analysis.md:section 2"
+    },
+    {
+      "id": "q1_m3_improvement_pct",
+      "label": "Draft M3 objective improvement",
+      "value": 5.8843,
+      "unit": "percent",
+      "precision_for_paper": 4,
+      "source_file": "results/Q1/experiments/round1/run_summary.json",
+      "source_locator": "methods[M3].metrics_summary.improvement_pct",
+      "verified_against": "results/Q1/reports/q1_final_result_analysis.md:section 2"
+    },
+    {
+      "id": "q1_width_sensitivity_min_saturation",
+      "label": "Minimum max saturation under width sensitivity",
+      "value": 7.5454,
+      "unit": "ratio proxy",
+      "precision_for_paper": 4,
+      "source_file": "robustness/Q1/q1_width_sensitivity.csv",
+      "source_locator": "row width_scale=1.2, column=max_saturation_proxy",
+      "verified_against": "results/Q1/reports/q1_final_result_analysis.md:section 3"
+    },
+    {
+      "id": "q1_width_sensitivity_max_saturation",
+      "label": "Maximum max saturation under width sensitivity",
+      "value": 11.3181,
+      "unit": "ratio proxy",
+      "precision_for_paper": 4,
+      "source_file": "robustness/Q1/q1_width_sensitivity.csv",
+      "source_locator": "row width_scale=0.8, column=max_saturation_proxy",
+      "verified_against": "results/Q1/reports/q1_final_result_analysis.md:section 3"
+    },
+    {
+      "id": "q1_width_scale_min",
+      "label": "Minimum width scale tested",
+      "value": 0.8,
+      "unit": "scale",
+      "precision_for_paper": 1,
+      "source_file": "robustness/Q1/q1_width_sensitivity.csv",
+      "source_locator": "column=width_scale, min",
+      "verified_against": "results/Q1/reports/q1_final_result_analysis.md:section 3"
+    },
+    {
+      "id": "q1_width_scale_max",
+      "label": "Maximum width scale tested",
+      "value": 1.2,
+      "unit": "scale",
+      "precision_for_paper": 1,
+      "source_file": "robustness/Q1/q1_width_sensitivity.csv",
+      "source_locator": "column=width_scale, max",
+      "verified_against": "results/Q1/reports/q1_final_result_analysis.md:section 3"
+    }
+  ]
+}

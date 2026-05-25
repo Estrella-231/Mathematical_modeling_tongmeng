@@ -1,2 +1,15 @@
 stop_id,node_id,name,x,y,feasible,interference_level,covered_buildings,service_radius_m,source_type,source_detail,confidence,notes
-
+ST01,N001,北1门商业街接驳点,858,130,pending_confirm,unknown,N001;N001E;N018;N019,300,map_annotation,基于北1门和北门商业街高吸引节点设置候选站点,medium,需确认校门内外是否有安全停靠空间
+ST02,N003,南门中心换乘点,827,399,pending_confirm,unknown,N003;N041;N040;N025,300,map_annotation,基于南门和中心路口设置候选站点,medium,可能是主干道瓶颈需重点核查干扰；用户确认南门（大门）禁止停车——站点周边无非机动车停车区，不适合作为停车换乘节点
+ST03,N002,西门教学区接驳点,75,408,pending_confirm,unknown,N002;N009;N010;N011,300,map_annotation,服务西门和西区教学楼群,medium,需确认西门内路口停靠条件；用户确认西门禁止停车——站点周边无非机动车停车区，不适合作为停车换乘节点
+ST04,N018,桂苑公寓站,883,215,pending_confirm,unknown,N018;N019;N020,300,map_annotation,服务东区宿舍群,medium,宿舍区高峰需求大但需确认路边空间；用户确认宿舍楼一楼用于停车，周边非机动车停车容量已大幅提升
+ST05,N020,东区宿舍群站,1050,285,pending_confirm,unknown,N020;N018;N019;N035,300,map_annotation,服务东区宿舍组团中心,medium,与ST04可能重复后续可二选一；用户确认宿舍楼一楼用于停车，PZ007有效停车面积3050m²
+ST06,N022B,桂苑食堂站,562,398,pending_confirm,unknown,N022B;N045;N043;N025,300,map_annotation,服务主要食堂和快递点,medium,午晚高峰需求强需确认停靠不会堵主路
+ST07,N022,杏园食堂站,498,348,pending_confirm,unknown,N022;N045;N043;N029,300,map_annotation,服务杏园食堂及周边教学节点,medium,与快递点和食堂人流叠加需核查干扰
+ST08,N022C,桃源食堂西区宿舍站,245,190,pending_confirm,unknown,N021;N022C;N026;N027,300,map_annotation,服务西区宿舍和桃源食堂,medium,可作为西区生活区站点；用户确认宿舍楼一楼用于停车，PZ001/PZ002有效停车面积合计3720m²
+ST09,N011,16号楼教学区站,290,468,pending_confirm,unknown,N011;N009;N010;N028,300,map_annotation,Q1指定16号楼相关OD的候选站,medium,需确认教学楼门前是否可停靠
+ST10,N012B,25号楼人文学院站,1030,598,pending_confirm,unknown,N012B;N033;N034;N017,300,map_annotation,Q1指定25号楼相关OD的候选站,medium,需确认砺行路附近停靠空间
+ST11,N040,孔子像中心路口站,815,463,pending_confirm,unknown,N040;N016;N025;N031,300,map_annotation,校园中心换乘候选点,low,中心路口可能干扰较高需谨慎
+ST12,N032,数计学院西北门站,882,602,pending_confirm,unknown,N032;N006;N017;N012B,300,map_annotation,服务数计学院和西北门一带,medium,靠近道路节点需确认停靠条件
+ST13,N038,东体育场站,1234,436,pending_confirm,unknown,N038;N039;N023;N004,300,map_annotation,服务东体育场游泳馆和东门附近,medium,可作为东区运动片区站点
+ST14,N036,行政中心医院站,462,662,pending_confirm,unknown,N036;N037;N024;N013,300,map_annotation,服务行政中心医院和西南片区,medium,需确认是否纳入学生接驳主线

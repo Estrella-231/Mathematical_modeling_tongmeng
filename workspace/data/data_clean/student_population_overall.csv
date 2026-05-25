@@ -1,0 +1,16 @@
+metric_cn,metric_en,value,unit,source_type,source_detail,confidence,notes
+在校生总人数,total_students,42713,人,local_dashboard_screenshot,workspace/data/data_raw/浙师大人数.png,high,今日
+在校本科生人数,undergraduate_students,22883,人,local_dashboard_screenshot,workspace/data/data_raw/浙师大人数.png,high,今日
+在校研究生人数,graduate_students,15569,人,local_dashboard_screenshot,workspace/data/data_raw/浙师大人数.png,high,今日
+在校留学生人数,international_students,1571,人,local_dashboard_screenshot,workspace/data/data_raw/浙师大人数.png,high,今日
+在职在编教职工人数,faculty_staff_total,3269,人,local_dashboard_screenshot,workspace/data/data_raw/浙师大人数.png,high,今日
+正高级教职工人数,senior_professional_staff,442,人,local_dashboard_screenshot,workspace/data/data_raw/浙师大人数.png,high,今日
+副高级教职工人数,associate_senior_staff,791,人,local_dashboard_screenshot,workspace/data/data_raw/浙师大人数.png,high,今日
+博士学位教职工人数,doctoral_degree_staff,1625,人,local_dashboard_screenshot,workspace/data/data_raw/浙师大人数.png,high,今日
+本科生,undergraduate_students_detail,22883,人,local_dashboard_screenshot,workspace/data/data_raw/浙师大人数.png,high,在校生详情环图
+硕士生,master_students_detail,14676,人,local_dashboard_screenshot,workspace/data/data_raw/浙师大人数.png,high,在校生详情环图
+博士生,doctor_students_detail,968,人,local_dashboard_screenshot,workspace/data/data_raw/浙师大人数.png,high,在校生详情环图
+留学生,international_students_detail,2719,人,local_dashboard_screenshot,workspace/data/data_raw/浙师大人数.png,high,在校生详情环图
+成教生,continuing_education_students_detail,1542,人,local_dashboard_screenshot,workspace/data/data_raw/浙师大人数.png,high,在校生详情环图
+专科生,junior_college_students_detail,125,人,local_dashboard_screenshot,workspace/data/data_raw/浙师大人数.png,high,在校生详情环图
+

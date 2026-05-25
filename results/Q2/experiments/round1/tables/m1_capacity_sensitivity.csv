@@ -1,0 +1,4 @@
+﻿slot_area_scenario,slot_area_m2_per_bike,confirmed_capacity,draft_capacity_including_pending,pending_only_capacity
+compact,2.1,3439,4945,1506
+baseline,2.4,3009,4325,1316
+conservative,3.0,2407,3460,1053
